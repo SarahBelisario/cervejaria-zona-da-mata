@@ -1,0 +1,105 @@
+.sobre-lugares {
+    background-color: var(--cor-creme);
+    color: var(--cor-carvao);
+    padding: 8px 60px 40px;
+}
+
+.sobre-lugares h2 {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    text-align: center;
+}
+
+.sobre-lugares h2::before,
+.sobre-lugares h2::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+
+    background-color: var(--cor-verde);
+    opacity: 0.4;
+}
+
+.sobre-lugares__descricao {
+    margin: 12px 0 24px;
+
+    font-size: 20px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.sobre-lugares__lista {
+    max-width: 1320px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+
+    list-style: none;
+}
+
+.sobre-lugares__lista > li {
+    min-width: 0;
+}
+
+.lugar {
+    height: 100%;
+    overflow: hidden;
+
+    border: 1px solid var(--cor-verde);
+    border-radius: 12px;
+}
+
+.lugar__imagem {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.lugar__legenda {
+    padding: 18px 12px;
+    color: var(--cor-verde);
+
+    font-family: var(--fonte-titulo);
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: bold;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.sobre-lugares__aviso {
+    max-width: 1320px;
+    margin: 12px auto 0;
+
+    line-height: 1.5;
+    text-align: right;
+}
+
+@media (max-width: 900px) {
+    .sobre-lugares {
+        padding: 8px 24px 32px;
+    }
+
+    .sobre-lugares h2 {
+        gap: 12px;
+    }
+
+    .sobre-lugares__descricao {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sobre-lugares__lista {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+    }
+
+    .sobre-lugares__aviso {
+        max-width: 560px;
+    }
+}
