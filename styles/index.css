@@ -1,8 +1,11 @@
 @import url(global.css);
+
 @import url(header.css);
+@import url(aside.css);
+@import url(footer.css);
+
 @import url(home/inicio.css);
 @import url(home/sobre.css);
 @import url(home/cervejas.css);
-@import url(sobre.css);
-@import url(aside.css);
-@import url(footer.css);
+
+@import url(sobre/historia.css);

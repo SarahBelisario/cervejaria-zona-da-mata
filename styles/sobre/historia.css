@@ -1,0 +1,87 @@
+.sobre-historia {
+    background-color: var(--cor-creme);
+    color: var(--cor-carvao);
+    padding: 40px 60px;
+}
+
+.sobre-historia__introducao {
+    margin-bottom: 36px;
+    text-align: center;
+}
+
+.sobre-historia__introducao h1 {
+    color: var(--cor-verde);
+    font-size: clamp(36px, 4vw, 60px);
+    line-height: 1.1;
+    margin-bottom: 12px;
+}
+
+.sobre-historia__introducao p {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.sobre-historia__conteudo {
+    max-width: 1320px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 40px;
+}
+
+.sobre-historia__imagem {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+
+    border: 1px solid var(--cor-verde);
+    border-radius: 12px;
+}
+
+.sobre-historia__texto {
+    min-width: 0;
+}
+
+.sobre-historia__texto h2 {
+    margin-bottom: 20px;
+}
+
+.sobre-historia__texto p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.sobre-historia__texto p + p {
+    margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+    .sobre-historia {
+        padding: 32px 24px;
+    }
+
+    .sobre-historia__conteudo {
+        gap: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sobre-historia__introducao {
+        margin-bottom: 28px;
+    }
+
+    .sobre-historia__introducao p {
+        font-size: 18px;
+    }
+
+    .sobre-historia__conteudo {
+        grid-template-columns: 1fr;
+    }
+
+    .sobre-historia__texto p {
+        font-size: 17px;
+    }
+}
