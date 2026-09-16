@@ -10,11 +10,7 @@
 
   <body>
     <header>
-      <a href="#inicio"
-        ><img
-          src="assets/titulo-zona-da-mata.png"
-          alt="Cervejaria Zona da Mata"
-      /></a>
+      <a href="#inicio"><img src="assets/titulo-zona-da-mata.png" alt="Cervejaria Zona da Mata" /></a>
 
       <button
         class="menu-botao"
@@ -31,7 +27,7 @@
 
       <nav id="menu-principal" aria-label="Navegação principal">
         <ul>
-          <li><a href="home.html" >Início</a></li>
+          <li><a href="home.html">Início</a></li>
           <li><a href="sobre.html">Sobre</a></li>
           <li><a href="cerveja.html">Cervejas</a></li>
           <li><a href="degustacao.html" aria-current="page">Degustação</a></li>
@@ -40,11 +36,125 @@
     </header>
 
     <main>
+      <section class="degustacao" aria-labelledby="titulo-degustacao">
+        <div class="degustacao__introducao">
+          <h1 id="titulo-degustacao">Monte sua degustação</h1>
+          <p>Explore sabores, combine pratos e crie uma seleção com a sua cara.</p>
+        </div>
+
+        <section class="selecao" aria-labelledby="titulo-selecao">
+          <div class="selecao__introducao">
+            <h2 id="titulo-selecao">Escolha seus rótulos</h2>
+            <p id="descricao-selecao">Selecione as cervejas que deseja conhecer.</p>
+          </div>
+
+          <ul class="selecao__lista" aria-describedby="descricao-selecao">
+            <li>
+              <article class="rotulo" aria-labelledby="titulo-rotulo-pilsen">
+                <img
+                  class="rotulo__imagem"
+                  src="assets/img/pilsen-do-wilmar-com-logo.jpg"
+                  alt="Garrafa da Pilsen do Wilmar e copo com cerveja dourada"
+                />
+
+                <div class="rotulo__conteudo">
+                  <h3 id="titulo-rotulo-pilsen">Pilsen do Wilmar</h3>
+
+                  <p class="rotulo__descricao">Leve, dourada e refrescante. Feita para celebrar os bons encontros.</p>
+
+                  <ul class="rotulo__caracteristicas" aria-label="Características">
+                    <li>Leve</li>
+                    <li>Refrescante</li>
+                    <li>Suave</li>
+                  </ul>
+
+                  <button
+                    class="rotulo__botao"
+                    type="button"
+                    data-cerveja="pilsen"
+                    aria-pressed="false"
+                    aria-label="Selecionar Pilsen do Wilmar"
+                  >
+                    <span class="rotulo__botao-icone" aria-hidden="true">+</span>
+                    <span class="rotulo__botao-texto">Adicionar</span>
+                  </button>
+                </div>
+              </article>
+            </li>
+
+            <li>
+              <article class="rotulo" aria-labelledby="titulo-rotulo-ipa">
+                <img
+                  class="rotulo__imagem"
+                  src="assets/img/ipa-edgard-com-logo.jpg"
+                  alt="Garrafa da IPA Edgard e taça com cerveja âmbar"
+                />
+
+                <div class="rotulo__conteudo">
+                  <h3 id="titulo-rotulo-ipa">IPA Edgard</h3>
+
+                  <p class="rotulo__descricao">Aromática e intensa, com notas cítricas e amargor marcante.</p>
+
+                  <ul class="rotulo__caracteristicas" aria-label="Características">
+                    <li>Cítrica</li>
+                    <li>Aromática</li>
+                    <li>Intensa</li>
+                  </ul>
+
+                  <button
+                    class="rotulo__botao"
+                    type="button"
+                    data-cerveja="ipa"
+                    aria-pressed="false"
+                    aria-label="Selecionar IPA Edgard"
+                  >
+                    <span class="rotulo__botao-icone" aria-hidden="true">+</span>
+                    <span class="rotulo__botao-texto">Adicionar</span>
+                  </button>
+                </div>
+              </article>
+            </li>
+
+            <li>
+              <article class="rotulo" aria-labelledby="titulo-rotulo-humberto">
+                <img
+                  class="rotulo__imagem"
+                  src="assets/img/humberto-malte-com-logo.jpg"
+                  alt="Garrafa da Humberto Malte e taça com cerveja escura"
+                />
+
+                <div class="rotulo__conteudo">
+                  <h3 id="titulo-rotulo-humberto">Humberto Malte</h3>
+
+                  <p class="rotulo__descricao">Encorpada e cremosa, com notas de café, chocolate e malte torrado.</p>
+
+                  <ul class="rotulo__caracteristicas" aria-label="Características">
+                    <li>Torrada</li>
+                    <li>Encorpada</li>
+                    <li>Cremosa</li>
+                  </ul>
+
+                  <button
+                    class="rotulo__botao"
+                    type="button"
+                    data-cerveja="humberto"
+                    aria-pressed="false"
+                    aria-label="Selecionar Humberto Malte"
+                  >
+                    <span class="rotulo__botao-icone" aria-hidden="true">+</span>
+                    <span class="rotulo__botao-texto">Adicionar</span>
+                  </button>
+                </div>
+              </article>
+            </li>
+          </ul>
+
+          <p class="selecao__status" role="status" aria-atomic="true">Nenhum rótulo selecionado.</p>
+        </section>
+      </section>
+
       <aside class="consumo-responsavel" aria-label="Consumo responsável">
-        <img
-          src="assets/icons/limite-de-idade.png"
-          alt="Permitido apenas para maiores de 18 anos"
-        />
+        <img src="assets/icons/limite-de-idade.png" alt="Permitido apenas para maiores de 18 anos" />
         <p>Beba com sabor. Beba com responsabilidade.</p>
       </aside>
     </main>
