@@ -32,6 +32,7 @@
     height: 100%;
     overflow: hidden;
 
+    position: relative;
     display: flex;
     flex-direction: column;
 
@@ -88,6 +89,40 @@
     color: var(--cor-verde);
     font-size: 13px;
     line-height: 1.4;
+}
+
+.rotulo__recomendacao {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    max-width: calc(100% - 24px);
+    padding: 7px 10px;
+    border-radius: 20px;
+
+    background-color: var(--cor-ambar);
+    color: var(--cor-creme);
+
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.rotulo__recomendacao[hidden] {
+    display: none;
+}
+
+.rotulo__recomendacao-icone {
+    --icone: url("../../assets/icons/estrela-icon.png");
+    display: block;
+    width: 16px;
+    height: 16px;
+    color: var(--cor-creme);
 }
 
 .rotulo__botao {

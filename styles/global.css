@@ -29,3 +29,13 @@ h2 {
     font-size: clamp(28px, 3vw, 38px);
     line-height: 1.2;
 }
+
+.icone {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask: var(--icone) center / contain no-repeat;
+    mask: var(--icone) center / contain no-repeat;
+}
