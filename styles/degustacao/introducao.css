@@ -1,0 +1,46 @@
+.degustacao {
+    background-color: var(--cor-creme);
+    color: var(--cor-carvao);
+    padding: 40px 60px;
+}
+
+.degustacao__introducao {
+    max-width: 1320px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.degustacao__introducao h1 {
+    margin-bottom: 12px;
+    color: var(--cor-verde);
+
+    font-size: clamp(36px, 4vw, 60px);
+    line-height: 1.1;
+}
+
+.degustacao__introducao p {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+    .degustacao {
+        padding: 32px 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .degustacao__introducao {
+        margin-bottom: 32px;
+    }
+
+    .degustacao__introducao p {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .degustacao {
+        padding: 28px 16px;
+    }
+}
