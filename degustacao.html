@@ -59,176 +59,235 @@
           </li>
         </ol>
 
-        <section class="selecao" aria-labelledby="titulo-selecao">
-          <div class="selecao__introducao">
-            <h2 id="titulo-selecao">Escolha seus rótulos</h2>
-            <p id="descricao-selecao">Selecione as cervejas que deseja conhecer.</p>
-          </div>
+        <div class="degustacao__conteudo">
+          <div class="degustacao__principal">
+            <section class="selecao" aria-labelledby="titulo-selecao">
+              <div class="selecao__introducao">
+                <h2 id="titulo-selecao">Escolha seus rótulos</h2>
+                <p id="descricao-selecao">Selecione as cervejas que deseja conhecer.</p>
+              </div>
 
-          <ul class="selecao__lista" aria-describedby="descricao-selecao">
-            <li>
-              <article class="rotulo" aria-labelledby="titulo-rotulo-pilsen">
-                <span class="rotulo__recomendacao">
-                  <span class="icone rotulo__recomendacao-icone" aria-hidden="true"></span>
-                  Combina com seu paladar
-                </span>
-                <img
-                  class="rotulo__imagem"
-                  src="assets/img/garrafa-cerveja-wilmar.png"
-                  alt="Garrafa da Pilsen do Wilmar"
-                />
+              <ul class="selecao__lista" aria-describedby="descricao-selecao">
+                <li>
+                  <article class="rotulo" aria-labelledby="titulo-rotulo-pilsen">
+                    <span class="rotulo__recomendacao">
+                      <span class="icone rotulo__recomendacao-icone" aria-hidden="true"></span>
+                      Combina com seu paladar
+                    </span>
+                    <img
+                      class="rotulo__imagem"
+                      src="assets/img/garrafa-cerveja-wilmar.png"
+                      alt="Garrafa da Pilsen do Wilmar"
+                    />
 
-                <div class="rotulo__conteudo">
-                  <h3 id="titulo-rotulo-pilsen">Pilsen do Wilmar</h3>
+                    <div class="rotulo__conteudo">
+                      <h3 id="titulo-rotulo-pilsen">Pilsen do Wilmar</h3>
 
-                  <p class="rotulo__descricao">Leve, dourada e refrescante. Feita para celebrar os bons encontros.</p>
+                      <p class="rotulo__descricao">
+                        Leve, dourada e refrescante. Feita para celebrar os bons encontros.
+                      </p>
 
-                  <ul class="rotulo__caracteristicas" aria-label="Características">
-                    <li>Leve</li>
-                    <li>Refrescante</li>
-                    <li>Suave</li>
-                  </ul>
+                      <ul class="rotulo__caracteristicas" aria-label="Características">
+                        <li>Leve</li>
+                        <li>Refrescante</li>
+                        <li>Suave</li>
+                      </ul>
 
-                  <button
-                    class="rotulo__botao"
-                    type="button"
-                    data-cerveja="pilsen"
-                    aria-pressed="false"
-                    aria-label="Selecionar Pilsen do Wilmar"
-                  >
-                    <span class="rotulo__botao-icone" aria-hidden="true">+</span>
-                    <span class="rotulo__botao-texto">Adicionar</span>
+                      <button
+                        class="rotulo__botao"
+                        type="button"
+                        data-cerveja="pilsen"
+                        aria-pressed="false"
+                        aria-label="Selecionar Pilsen do Wilmar"
+                      >
+                        <span class="rotulo__botao-icone" aria-hidden="true">+</span>
+                        <span class="rotulo__botao-texto">Adicionar</span>
+                      </button>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="rotulo" aria-labelledby="titulo-rotulo-ipa">
+                    <img
+                      class="rotulo__imagem"
+                      src="assets/img/garrafa-cerveja-edgar.png"
+                      alt="Garrafa da IPA Edgard"
+                    />
+
+                    <div class="rotulo__conteudo">
+                      <h3 id="titulo-rotulo-ipa">IPA Edgard</h3>
+
+                      <p class="rotulo__descricao">Aromática e intensa, com notas cítricas e amargor marcante.</p>
+
+                      <ul class="rotulo__caracteristicas" aria-label="Características">
+                        <li>Cítrica</li>
+                        <li>Aromática</li>
+                        <li>Intensa</li>
+                      </ul>
+
+                      <button
+                        class="rotulo__botao"
+                        type="button"
+                        data-cerveja="ipa"
+                        aria-pressed="false"
+                        aria-label="Selecionar IPA Edgard"
+                      >
+                        <span class="rotulo__botao-icone" aria-hidden="true">+</span>
+                        <span class="rotulo__botao-texto">Adicionar</span>
+                      </button>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="rotulo" aria-labelledby="titulo-rotulo-humberto">
+                    <img
+                      class="rotulo__imagem"
+                      src="assets/img/garrafa-cerveja-humberto.png"
+                      alt="Garrafa da Humberto Malte"
+                    />
+
+                    <div class="rotulo__conteudo">
+                      <h3 id="titulo-rotulo-humberto">Humberto Malte</h3>
+
+                      <p class="rotulo__descricao">
+                        Encorpada e cremosa, com notas de café, chocolate e malte torrado.
+                      </p>
+
+                      <ul class="rotulo__caracteristicas" aria-label="Características">
+                        <li>Torrada</li>
+                        <li>Encorpada</li>
+                        <li>Cremosa</li>
+                      </ul>
+
+                      <button
+                        class="rotulo__botao"
+                        type="button"
+                        data-cerveja="humberto"
+                        aria-pressed="false"
+                        aria-label="Selecionar Humberto Malte"
+                      >
+                        <span class="rotulo__botao-icone" aria-hidden="true">+</span>
+                        <span class="rotulo__botao-texto">Adicionar</span>
+                      </button>
+                    </div>
+                  </article>
+                </li>
+              </ul>
+            </section>
+
+            <section class="harmonizacao" aria-labelledby="titulo-harmonizacao">
+              <div class="harmonizacao__introducao">
+                <h2 id="titulo-harmonizacao">Encontre a combinação ideal</h2>
+                <p id="descricao-harmonizacao">Selecione um petisco para ver nossas sugestões de harmonização.</p>
+              </div>
+
+              <ul class="harmonizacao__categorias" aria-describedby="descricao-harmonizacao">
+                <li>
+                  <button class="harmonizacao__categoria" type="button" data-categoria="frituras" aria-pressed="false">
+                    <span class="icone" aria-hidden="true"></span>
+                    Frituras
                   </button>
-                </div>
-              </article>
-            </li>
+                </li>
 
-            <li>
-              <article class="rotulo" aria-labelledby="titulo-rotulo-ipa">
-                <img class="rotulo__imagem" src="assets/img/garrafa-cerveja-edgar.png" alt="Garrafa da IPA Edgard" />
-
-                <div class="rotulo__conteudo">
-                  <h3 id="titulo-rotulo-ipa">IPA Edgard</h3>
-
-                  <p class="rotulo__descricao">Aromática e intensa, com notas cítricas e amargor marcante.</p>
-
-                  <ul class="rotulo__caracteristicas" aria-label="Características">
-                    <li>Cítrica</li>
-                    <li>Aromática</li>
-                    <li>Intensa</li>
-                  </ul>
-
-                  <button
-                    class="rotulo__botao"
-                    type="button"
-                    data-cerveja="ipa"
-                    aria-pressed="false"
-                    aria-label="Selecionar IPA Edgard"
-                  >
-                    <span class="rotulo__botao-icone" aria-hidden="true">+</span>
-                    <span class="rotulo__botao-texto">Adicionar</span>
+                <li>
+                  <button class="harmonizacao__categoria" type="button" data-categoria="carnes" aria-pressed="false">
+                    <span class="icone" aria-hidden="true"></span>
+                    Carnes
                   </button>
-                </div>
-              </article>
-            </li>
+                </li>
 
-            <li>
-              <article class="rotulo" aria-labelledby="titulo-rotulo-humberto">
-                <img
-                  class="rotulo__imagem"
-                  src="assets/img/garrafa-cerveja-humberto.png"
-                  alt="Garrafa da Humberto Malte"
-                />
-
-                <div class="rotulo__conteudo">
-                  <h3 id="titulo-rotulo-humberto">Humberto Malte</h3>
-
-                  <p class="rotulo__descricao">Encorpada e cremosa, com notas de café, chocolate e malte torrado.</p>
-
-                  <ul class="rotulo__caracteristicas" aria-label="Características">
-                    <li>Torrada</li>
-                    <li>Encorpada</li>
-                    <li>Cremosa</li>
-                  </ul>
-
-                  <button
-                    class="rotulo__botao"
-                    type="button"
-                    data-cerveja="humberto"
-                    aria-pressed="false"
-                    aria-label="Selecionar Humberto Malte"
-                  >
-                    <span class="rotulo__botao-icone" aria-hidden="true">+</span>
-                    <span class="rotulo__botao-texto">Adicionar</span>
+                <li>
+                  <button class="harmonizacao__categoria" type="button" data-categoria="frios" aria-pressed="false">
+                    <span class="icone" aria-hidden="true"></span>
+                    Frios
                   </button>
+                </li>
+
+                <li>
+                  <button
+                    class="harmonizacao__categoria"
+                    type="button"
+                    data-categoria="sobremesas"
+                    aria-pressed="false"
+                  >
+                    <span class="icone" aria-hidden="true"></span>
+                    Sobremesas
+                  </button>
+                </li>
+              </ul>
+
+              <div class="harmonizacao__sugestao" role="status" aria-atomic="true" hidden>
+                <span class="icone harmonizacao__sugestao-icone" aria-hidden="true"></span>
+
+                <div>
+                  <h3 class="harmonizacao__sugestao-titulo"></h3>
+                  <p class="harmonizacao__sugestao-descricao"></p>
                 </div>
-              </article>
-            </li>
-          </ul>
+              </div>
+            </section>
 
-          <p class="selecao__status" role="status" aria-atomic="true">Nenhum rótulo selecionado.</p>
-        </section>
-
-        <section class="harmonizacao" aria-labelledby="titulo-harmonizacao">
-          <div class="harmonizacao__introducao">
-            <h2 id="titulo-harmonizacao">Encontre a combinação ideal</h2>
-            <p id="descricao-harmonizacao">Selecione um petisco para ver nossas sugestões de harmonização.</p>
-          </div>
-
-          <ul class="harmonizacao__categorias" aria-describedby="descricao-harmonizacao">
-            <li>
-              <button class="harmonizacao__categoria" type="button" data-categoria="frituras" aria-pressed="false">
+            <div class="comparacao">
+              <button class="comparacao__botao" type="button">
                 <span class="icone" aria-hidden="true"></span>
-                Frituras
+                Comparar rótulos
               </button>
-            </li>
 
-            <li>
-              <button class="harmonizacao__categoria" type="button" data-categoria="carnes" aria-pressed="false">
-                <span class="icone" aria-hidden="true"></span>
-                Carnes
+              <p class="comparacao__descricao">Veja as características das cervejas lado a lado.</p>
+            </div>
+
+            <div class="navegacao" hidden>
+              <button class="navegacao__voltar" type="button">
+                <span aria-hidden="true">←</span>
+                Voltar ao paladar
               </button>
-            </li>
-
-            <li>
-              <button class="harmonizacao__categoria" type="button" data-categoria="frios" aria-pressed="false">
-                <span class="icone" aria-hidden="true"></span>
-                Frios
-              </button>
-            </li>
-
-            <li>
-              <button class="harmonizacao__categoria" type="button" data-categoria="sobremesas" aria-pressed="false">
-                <span class="icone" aria-hidden="true"></span>
-                Sobremesas
-              </button>
-            </li>
-          </ul>
-
-          <div class="harmonizacao__sugestao" role="status" aria-atomic="true" hidden>
-            <span class="icone harmonizacao__sugestao-icone" aria-hidden="true"></span>
-
-            <div>
-              <h3 class="harmonizacao__sugestao-titulo"></h3>
-              <p class="harmonizacao__sugestao-descricao"></p>
             </div>
           </div>
-        </section>
 
-        <div class="comparacao">
-          <button class="comparacao__botao" type="button">
-            <span class="icone" aria-hidden="true"></span>
-            Comparar rótulos
-          </button>
+          <aside class="resumo" aria-labelledby="titulo-resumo">
+            <h2 id="titulo-resumo" class="resumo__titulo">Sua seleção</h2>
+            <p class="resumo__contador" role="status" aria-atomic="true">Nenhum rótulo escolhido</p>
 
-          <p class="comparacao__descricao">Veja as características das cervejas lado a lado.</p>
-        </div>
+            <ul class="resumo__lista"></ul>
 
-        <div class="navegacao" hidden>
-          <button class="navegacao__voltar" type="button">
-            <span aria-hidden="true">←</span>
-            Voltar ao paladar
-          </button>
+            <div class="resumo__vazio resumo__vazio--cerveja">
+              <span class="icone" aria-hidden="true"></span>
+              <p>Escolha sua cerveja</p>
+            </div>
+
+            <div class="resumo__bloco">
+              <h3 class="resumo__subtitulo">Sequência sugerida</h3>
+
+              <ol class="resumo__sequencia" hidden></ol>
+
+              <div class="resumo__sequencia-vazia" aria-hidden="true">
+                <div><span class="resumo__marcador">1</span><span class="resumo__traco"></span></div>
+                <div><span class="resumo__marcador">2</span><span class="resumo__traco"></span></div>
+              </div>
+
+              <p class="resumo__dica" hidden>Comece pelos sabores mais suaves.</p>
+            </div>
+
+            <div class="resumo__bloco">
+              <h3 class="resumo__subtitulo">Harmonização escolhida</h3>
+
+              <div class="resumo__harmonizacao" hidden>
+                <span class="icone" aria-hidden="true"></span>
+                <p class="resumo__harmonizacao-nome"></p>
+              </div>
+
+              <div class="resumo__vazio resumo__vazio--prato">
+                <span class="icone" aria-hidden="true"></span>
+                <p>Escolha seu prato</p>
+              </div>
+            </div>
+
+            <button class="resumo__botao" type="button" disabled>
+              Ver minha degustação
+              <span aria-hidden="true">→</span>
+            </button>
+          </aside>
         </div>
       </section>
 
