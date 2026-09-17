@@ -43,12 +43,12 @@
         </div>
 
         <ol class="etapas" aria-label="Etapas da degustação">
-          <li class="etapas__item" data-estado="concluida">
-            <span class="etapas__marcador" aria-hidden="true">✓</span>
+          <li class="etapas__item" data-estado="atual" aria-current="step">
+            <span class="etapas__marcador" aria-hidden="true">1</span>
             <span class="etapas__nome">1. Seu paladar</span>
           </li>
 
-          <li class="etapas__item" data-estado="atual" aria-current="step">
+          <li class="etapas__item" data-estado="pendente">
             <span class="etapas__marcador" aria-hidden="true">2</span>
             <span class="etapas__nome">2. Sua seleção</span>
           </li>
@@ -66,18 +66,51 @@
           </button>
         </div>
 
-        <div class="degustacao__conteudo">
+        <section class="paladar" data-etapa="1" aria-labelledby="titulo-paladar">
+          <h2 id="titulo-paladar" tabindex="-1">Conte sobre seu paladar</h2>
+          <p>Responda às três perguntas para descobrir uma sugestão de rótulo.</p>
+          <form class="paladar__formulario">
+            <fieldset class="paladar__pergunta">
+              <legend>Qual intensidade você prefere?</legend>
+              <label><input type="radio" name="intensidade" value="pilsen" required /> Leve e refrescante</label>
+              <label><input type="radio" name="intensidade" value="ipa" required /> Intensa e aromática</label>
+              <label><input type="radio" name="intensidade" value="humberto" required /> Encorpada e cremosa</label>
+            </fieldset>
+            <fieldset class="paladar__pergunta">
+              <legend>Como você prefere o amargor?</legend>
+              <label><input type="radio" name="amargor" value="pilsen" required /> Discreto</label>
+              <label><input type="radio" name="amargor" value="ipa" required /> Marcante</label>
+              <label><input type="radio" name="amargor" value="humberto" required /> Com notas torradas</label>
+            </fieldset>
+            <fieldset class="paladar__pergunta">
+              <legend>Quais aromas mais chamam sua atenção?</legend>
+              <label><input type="radio" name="aromas" value="pilsen" required /> Suaves e de malte</label>
+              <label><input type="radio" name="aromas" value="ipa" required /> Cítricos e de lúpulo</label>
+              <label><input type="radio" name="aromas" value="humberto" required /> Café e chocolate</label>
+            </fieldset>
+            <button class="paladar__avancar" type="submit" disabled>Continuar para a seleção →</button>
+          </form>
+        </section>
+
+        <section class="resultado" data-etapa="3" aria-labelledby="titulo-resultado" hidden>
+          <h2 id="titulo-resultado" tabindex="-1">Sua degustação está pronta!</h2>
+          <p>Confira sua seleção, na sequência sugerida dos sabores mais suaves aos mais intensos.</p>
+          <ol class="resultado__lista"></ol>
+          <p class="resultado__harmonizacao"></p>
+        </section>
+
+        <div class="degustacao__conteudo" data-etapa="2" hidden>
           <div class="degustacao__principal">
             <section class="selecao" aria-labelledby="titulo-selecao">
               <div class="selecao__introducao">
-                <h2 id="titulo-selecao">Escolha seus rótulos</h2>
+                <h2 id="titulo-selecao" tabindex="-1">Escolha seus rótulos</h2>
                 <p id="descricao-selecao">Selecione as cervejas que deseja conhecer.</p>
               </div>
 
               <ul class="selecao__lista" aria-describedby="descricao-selecao">
                 <li>
                   <article class="rotulo" aria-labelledby="titulo-rotulo-pilsen">
-                    <span class="rotulo__recomendacao">
+                    <span class="rotulo__recomendacao" hidden>
                       <span class="icone rotulo__recomendacao-icone" aria-hidden="true"></span>
                       Combina com seu paladar
                     </span>
