@@ -1,0 +1,43 @@
+.resultado {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.resultado > p {
+    margin-top: 16px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.resultado__lista {
+    margin: 24px 0;
+    padding-left: 28px;
+}
+
+.resultado__lista li {
+    margin-bottom: 20px;
+    padding: 20px;
+    border: 1px solid var(--cor-verde);
+    border-radius: 12px;
+}
+
+.resultado__lista li::marker {
+    color: var(--cor-verde);
+    font-weight: bold;
+}
+
+.resultado__lista img {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.resultado__lista h3 {
+    color: var(--cor-verde);
+    font-size: 26px;
+    line-height: 1.3;
+}

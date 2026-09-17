@@ -1,0 +1,82 @@
+.degustacao [data-etapa][hidden] {
+    display: none;
+}
+
+.paladar {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.paladar > p {
+    margin: 12px 0 24px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.paladar__formulario {
+    display: grid;
+    gap: 24px;
+}
+
+.paladar__pergunta {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--cor-verde);
+    border-radius: 12px;
+}
+
+.paladar__pergunta legend {
+    padding: 0 8px;
+    color: var(--cor-verde);
+    font-family: var(--fonte-titulo);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.paladar__pergunta label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 8px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.paladar__pergunta input {
+    accent-color: var(--cor-verde);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.paladar__avancar {
+    justify-self: start;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 12px 24px;
+    background-color: var(--cor-ambar);
+    color: var(--cor-carvao);
+    border: 1px solid var(--cor-ambar);
+    border-radius: 5px;
+    font: inherit;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.paladar__avancar:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.paladar__avancar:hover:not(:disabled) {
+    background-color: var(--cor-verde);
+    border-color: var(--cor-verde);
+    color: var(--cor-creme);
+}
+
+.paladar__avancar:focus-visible,
+.paladar__pergunta input:focus-visible {
+    outline: 3px solid var(--cor-verde);
+    outline-offset: 3px;
+}
