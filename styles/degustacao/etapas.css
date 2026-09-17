@@ -52,6 +52,10 @@
     color: var(--cor-creme);
 }
 
+.etapas__item[data-estado="concluida"] .etapas__nome {
+    color: var(--cor-verde);
+}
+
 .etapas__item[data-estado="atual"] .etapas__marcador {
     background-color: var(--cor-ambar);
     border-color: var(--cor-ambar);

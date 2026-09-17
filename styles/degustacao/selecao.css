@@ -38,6 +38,7 @@
 
     border: 1px solid var(--cor-verde);
     border-radius: 12px;
+    background-color: color-mix(in srgb, var(--cor-creme) 55%, white);
 }
 
 .rotulo__imagem {
@@ -83,10 +84,12 @@
 
 .rotulo__caracteristicas li {
     padding: 5px 10px;
-    border: 1px solid var(--cor-verde);
+    border: 1px solid color-mix(in srgb, var(--cor-verde) 25%, transparent);
     border-radius: 20px;
 
-    color: var(--cor-verde);
+    background-color: color-mix(in srgb, var(--cor-verde) 12%, transparent);
+    color: var(--cor-carvao);
+
     font-size: 13px;
     line-height: 1.4;
 }

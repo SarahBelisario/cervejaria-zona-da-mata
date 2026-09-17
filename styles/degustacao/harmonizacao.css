@@ -33,7 +33,7 @@
     gap: 10px;
 
     background-color: transparent;
-    color: var(--cor-verde);
+    color: var(--cor-carvao);
     border: 1px solid var(--cor-verde);
     border-radius: 30px;
 
@@ -69,19 +69,19 @@
     outline-offset: 3px;
 }
 
-.harmonizacao [data-categoria="frituras"] .icone {
+:is(.harmonizacao, .resumo) [data-categoria="frituras"] .icone {
     --icone: url("../../assets/icons/fritas-icon.png");
 }
 
-.harmonizacao [data-categoria="carnes"] .icone {
+:is(.harmonizacao, .resumo) [data-categoria="carnes"] .icone {
     --icone: url("../../assets/icons/carne-icon.png");
 }
 
-.harmonizacao [data-categoria="frios"] .icone {
+:is(.harmonizacao, .resumo) [data-categoria="frios"] .icone {
     --icone: url("../../assets/icons/queijo-icon.png");
 }
 
-.harmonizacao [data-categoria="sobremesas"] .icone {
+:is(.harmonizacao, .resumo) [data-categoria="sobremesas"] .icone {
     --icone: url("../../assets/icons/bolo-icon.png");
 }
 
@@ -109,7 +109,7 @@
 
 .harmonizacao__sugestao-titulo {
     margin-bottom: 6px;
-    color: var(--cor-verde);
+    color: var(--cor-carvao);
 
     font-size: clamp(20px, 2vw, 24px);
     line-height: 1.2;
