@@ -1,2 +1,2 @@
 import "./components/global.js";
-import "./components/harmonização.js";
+import "./components/harmonizacao.js";
