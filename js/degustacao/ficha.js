@@ -1,0 +1,120 @@
+import { obterRegistro, salvarRegistros } from "./resultado.js";
+
+const ficha = document.querySelector(".ficha");
+let selecao = [];
+let harmonizacao = null;
+
+export function atualizarFicha(cervejas, prato) {
+    selecao = cervejas;
+    harmonizacao = prato;
+    ficha.querySelector(".ficha__contador").textContent =
+        cervejas.length + (cervejas.length === 1 ? " rótulo selecionado" : " rótulos selecionados");
+    ficha.querySelector(".ficha__prato").textContent = prato?.nome || "Nenhuma escolhida";
+    ficha.querySelector(".ficha__sugestao").textContent = prato ? "Sugestão: " + prato.cerveja + "." : "";
+    ficha.querySelector(".ficha__harmonizacao img").hidden = !prato;
+    ficha.querySelector(".ficha__status").textContent = "";
+}
+
+function elemento(tag, classe, texto) {
+    const no = document.createElement(tag);
+    if (classe) no.className = classe;
+    if (texto) no.textContent = texto;
+    return no;
+}
+
+function imagem(caminho, classe, descricao = "") {
+    const img = elemento("img", classe);
+    img.src = caminho;
+    img.alt = descricao;
+    return img;
+}
+
+function criarImpressao() {
+    const garrafas = {
+        pilsen: "cerveja-garrafa-wilmar-sem-fundo.png",
+        ipa: "cerveja-garrafa-edgar-sem-fundo.png",
+        humberto: "cerveja-garrafa-humberto-sem-fundo.png",
+    };
+    const pagina = elemento("section", "impressao");
+    pagina.setAttribute("aria-label", "Ficha de degustação para impressão");
+    const cabecalho = elemento("div", "impressao__cabecalho");
+    cabecalho.append(
+        imagem("assets/titulo-zona-da-mata-escura.png", "impressao__marca", "Cervejaria Zona da Mata"),
+        elemento("h1", "", "Minha degustação"),
+        elemento("p", "", "Uma seleção de sabores para você explorar."),
+    );
+    pagina.append(cabecalho);
+    const lista = elemento("ol", "impressao__lista");
+    lista.setAttribute("role", "list");
+    selecao.forEach((cerveja, indice) => {
+        const registro = obterRegistro(cerveja.chave);
+        const item = elemento("li", "impressao__cerveja");
+        const conteudo = elemento("div", "impressao__conteudo");
+        conteudo.append(
+            elemento("h2", "", (indice + 1) + ". " + cerveja.nome),
+            elemento("p", "", registro.perfil),
+            elemento("p", "impressao__orientacao", registro.orientacao),
+        );
+        const estrelas = elemento("div", "impressao__estrelas");
+        estrelas.setAttribute("aria-label", registro.nota ? "Avaliação: " + registro.nota + " de 5" : "Sem avaliação");
+        for (let nota = 1; nota <= 5; nota += 1) {
+            const estrela = elemento("span", "icone impressao__estrela");
+            estrela.classList.toggle("impressao__estrela--preenchida", nota <= registro.nota);
+            estrela.setAttribute("aria-hidden", "true");
+            estrelas.append(estrela);
+        }
+        conteudo.append(estrelas, elemento("p", "impressao__rotulo", "Suas anotações"));
+        conteudo.append(elemento("p", "impressao__anotacoes", registro.anotacoes || "Ainda sem anotações."));
+        item.append(imagem("assets/img/" + garrafas[cerveja.chave], "impressao__garrafa"), conteudo);
+        lista.append(item);
+    });
+    pagina.append(lista);
+    const prato = elemento("div", "impressao__harmonizacao");
+    const texto = elemento("div");
+    texto.append(
+        elemento("h2", "", "Harmonização escolhida"),
+        elemento("p", "", harmonizacao?.nome || "Nenhuma escolhida"),
+    );
+    if (harmonizacao) texto.append(elemento("p", "", "Sugestão: " + harmonizacao.cerveja + "."));
+    prato.append(imagem("assets/icons/talher-verde-icon.png", "impressao__talher"), texto);
+    pagina.append(prato);
+    const rodape = elemento("div", "impressao__rodape");
+    rodape.append(
+        elemento("p", "", "Cataguases — MG"),
+        elemento("p", "", "Beba com sabor. Beba com responsabilidade. +18"),
+    );
+    pagina.append(rodape);
+    return pagina;
+}
+
+if (ficha) {
+    const status = ficha.querySelector(".ficha__status");
+    const botaoPdf = ficha.querySelector(".ficha__pdf");
+    ficha.querySelector(".ficha__salvar").addEventListener("click", () => {
+        try {
+            salvarRegistros();
+            status.textContent = "Avaliações e anotações salvas neste navegador.";
+        } catch {
+            status.textContent = "Não foi possível salvar neste navegador. Você ainda pode gerar o PDF.";
+        }
+    });
+    botaoPdf.addEventListener("click", async () => {
+        if (!selecao.length) return;
+        botaoPdf.disabled = true;
+        let pagina;
+        try {
+            document.querySelector(".impressao")?.remove();
+            pagina = criarImpressao();
+            document.body.append(pagina);
+            await Promise.all([...pagina.querySelectorAll("img")].map((img) => img.decode()));
+            await document.fonts.ready;
+            status.textContent = 'Na janela de impressão, escolha "Salvar como PDF".';
+            window.print();
+        } catch {
+            pagina?.remove();
+            status.textContent = "Não foi possível preparar a ficha. Tente novamente.";
+        } finally {
+            botaoPdf.disabled = false;
+        }
+    });
+}

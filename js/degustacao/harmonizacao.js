@@ -49,7 +49,7 @@ if (harmonizacao) {
         descricao.textContent = combinacao.descricao;
         sugestao.hidden = false;
 
-        avisarPainel({ categoria: botao.dataset.categoria, nome: combinacao.nome });
+        avisarPainel({ categoria: botao.dataset.categoria, nome: combinacao.nome, cerveja: combinacao.cerveja });
     }
 
     function limparSugestao() {

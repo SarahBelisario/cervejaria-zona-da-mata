@@ -1,4 +1,5 @@
 import { criarResultado } from "./resultado.js";
+import { atualizarFicha } from "./ficha.js";
 
 const degustacao = document.querySelector(".degustacao");
 
@@ -11,7 +12,6 @@ if (degustacao) {
     const voltar = navegacao.querySelector("button");
     const textoVoltar = navegacao.querySelector(".navegacao__texto");
     const listaResultado = degustacao.querySelector(".resultado__lista");
-    const pratoResultado = degustacao.querySelector(".resultado__harmonizacao");
     let etapa = 1;
     let paladarConcluido = false;
     let escolhidas = [];
@@ -74,9 +74,7 @@ if (degustacao) {
 
     function montarResultado() {
         listaResultado.replaceChildren(...escolhidas.map(criarResultado));
-        pratoResultado.textContent = prato
-            ? "Harmonização escolhida: " + prato.nome + "."
-            : "Você não selecionou uma harmonização.";
+        atualizarFicha(escolhidas, prato);
     }
 
     formulario.addEventListener("change", () => {
