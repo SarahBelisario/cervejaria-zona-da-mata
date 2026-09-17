@@ -16,7 +16,28 @@ const perfis = {
     },
 };
 
+const chaveArmazenamento = "zona-da-mata:avaliacoes:v1";
 const registros = new Map();
+try {
+    const salvos = JSON.parse(localStorage.getItem(chaveArmazenamento) || "{}");
+    for (const chave of Object.keys(perfis)) {
+        const registro = salvos?.[chave];
+        if (registro && Number.isInteger(registro.nota) && registro.nota >= 0
+            && registro.nota <= 5 && typeof registro.anotacoes === "string") {
+            registros.set(chave, { nota: registro.nota, anotacoes: registro.anotacoes });
+        }
+    }
+} catch {
+    // Os campos continuam disponíveis se o armazenamento estiver indisponível.
+}
+
+export function salvarRegistros() {
+    localStorage.setItem(chaveArmazenamento, JSON.stringify(Object.fromEntries(registros)));
+}
+
+export function obterRegistro(chave) {
+    return { ...perfis[chave], ...(registros.get(chave) || { nota: 0, anotacoes: "" }) };
+}
 
 export function criarResultado(cerveja, indice) {
     const modelo = document.querySelector("#modelo-resultado");
