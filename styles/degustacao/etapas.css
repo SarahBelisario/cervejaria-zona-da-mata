@@ -1,0 +1,95 @@
+.etapas {
+    max-width: 1320px;
+    margin: 0 auto 40px;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    list-style: none;
+}
+
+.etapas__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.etapas__item:not(:last-child)::after {
+    content: "";
+
+    width: clamp(40px, 8vw, 96px);
+    height: 1px;
+    margin-left: 12px;
+
+    background-color: var(--cor-verde);
+    opacity: 0.4;
+}
+
+.etapas__marcador {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--cor-verde);
+    border-radius: 50%;
+
+    font-size: 15px;
+    line-height: 1;
+}
+
+.etapas__item[data-estado="concluida"] .etapas__marcador {
+    background-color: var(--cor-verde);
+    color: var(--cor-creme);
+}
+
+.etapas__item[data-estado="atual"] .etapas__marcador {
+    background-color: var(--cor-ambar);
+    border-color: var(--cor-ambar);
+    color: var(--cor-creme);
+}
+
+.etapas__item[data-estado="atual"] .etapas__nome {
+    color: var(--cor-ambar);
+    font-weight: bold;
+}
+
+.etapas__item[data-estado="pendente"] {
+    opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+    .etapas {
+        margin-bottom: 32px;
+        gap: 10px;
+    }
+
+    .etapas__item {
+        font-size: 15px;
+    }
+
+    .etapas__item:not(:last-child)::after {
+        width: 32px;
+        margin-left: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .etapas {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .etapas__item:not(:last-child)::after {
+        display: none;
+    }
+}
