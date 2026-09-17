@@ -1,0 +1,128 @@
+.impressao {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 14mm;
+    }
+
+    body:has(> .impressao) > :not(.impressao) {
+        display: none !important;
+    }
+
+    .impressao {
+        display: block;
+        padding: 8mm;
+        background: var(--cor-creme);
+        color: var(--cor-carvao);
+        font: 10pt / 1.5 var(--fonte-texto);
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .impressao__cabecalho {
+        text-align: center;
+        margin-bottom: 6mm;
+        padding-bottom: 5mm;
+        border-bottom: 1pt solid var(--cor-ambar);
+        break-inside: avoid;
+    }
+
+    .impressao__marca {
+        display: block;
+        width: 65mm;
+        height: 22mm;
+        object-fit: contain;
+        margin: 0 auto 4mm;
+    }
+
+    .impressao h1 {
+        color: var(--cor-verde);
+        font-size: 26pt;
+    }
+
+    .impressao h2 {
+        font-size: 16pt;
+        margin-bottom: 2mm;
+    }
+
+    .impressao__lista {
+        list-style: none;
+    }
+
+    .impressao__cerveja {
+        display: flex;
+        align-items: flex-start;
+        gap: 6mm;
+        padding: 5mm 0;
+        border-bottom: 0.5pt solid var(--cor-verde);
+        break-inside: avoid;
+    }
+
+    .impressao__garrafa {
+        width: 28mm;
+        height: 48mm;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+
+    .impressao__conteudo {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .impressao__orientacao {
+        margin: 2mm 0;
+    }
+
+    .impressao__estrelas {
+        display: flex;
+        gap: 2mm;
+        margin: 3mm 0;
+    }
+
+    .impressao__estrela {
+        --icone: url("../../assets/icons/estrela-verde-icon.png");
+        width: 4mm;
+        height: 4mm;
+        color: var(--cor-verde);
+    }
+
+    .impressao__estrela--preenchida {
+        --icone: url("../../assets/icons/estrela-icon.png");
+        color: var(--cor-ambar);
+    }
+
+    .impressao__rotulo {
+        font-weight: bold;
+    }
+
+    .impressao__anotacoes {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .impressao__harmonizacao {
+        display: flex;
+        gap: 5mm;
+        align-items: center;
+        padding: 5mm 0;
+        break-inside: avoid;
+    }
+
+    .impressao__talher {
+        width: 10mm;
+        height: 14mm;
+        object-fit: contain;
+    }
+
+    .impressao__rodape {
+        border-top: 1pt solid var(--cor-ambar);
+        padding-top: 4mm;
+        text-align: center;
+        font-size: 8pt;
+        break-inside: avoid;
+    }
+}
