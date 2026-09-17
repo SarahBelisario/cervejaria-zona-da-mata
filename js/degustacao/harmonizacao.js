@@ -29,6 +29,10 @@ if (harmonizacao) {
     const titulo = harmonizacao.querySelector(".harmonizacao__sugestao-titulo");
     const descricao = harmonizacao.querySelector(".harmonizacao__sugestao-descricao");
 
+    function avisarPainel(escolha) {
+        document.dispatchEvent(new CustomEvent("harmonizacao:alterada", { detail: escolha }));
+    }
+
     function mostrarSugestao(botao) {
         const combinacao = combinacoes[botao.dataset.categoria];
 
@@ -44,9 +48,26 @@ if (harmonizacao) {
         titulo.textContent = `${combinacao.nome} + ${combinacao.cerveja}`;
         descricao.textContent = combinacao.descricao;
         sugestao.hidden = false;
+
+        avisarPainel({ categoria: botao.dataset.categoria, nome: combinacao.nome });
+    }
+
+    function limparSugestao() {
+        categorias.forEach((item) => {
+            item.setAttribute("aria-pressed", "false");
+        });
+
+        sugestao.hidden = true;
+        avisarPainel(null);
     }
 
     categorias.forEach((botao) => {
-        botao.addEventListener("click", () => mostrarSugestao(botao));
+        botao.addEventListener("click", () => {
+            if (botao.getAttribute("aria-pressed") === "true") {
+                limparSugestao();
+            } else {
+                mostrarSugestao(botao);
+            }
+        });
     });
 }
