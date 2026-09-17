@@ -79,6 +79,9 @@ if (selecao && resumo) {
         dica.hidden = total < 2;
 
         avancar.disabled = total === 0;
+        document.dispatchEvent(new CustomEvent("selecao:alterada", {
+            detail: ordenadas.map((chave) => ({ chave, ...cervejas[chave] })),
+        }));
 
         botoes.forEach((botao) => {
             const selecionada = escolhidas.has(botao.dataset.cerveja);
