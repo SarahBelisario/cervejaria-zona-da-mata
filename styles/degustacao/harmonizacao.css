@@ -1,0 +1,155 @@
+.harmonizacao {
+    max-width: 1320px;
+    margin: 48px auto 0;
+}
+
+.harmonizacao__introducao {
+    margin-bottom: 24px;
+}
+
+.harmonizacao__introducao h2 {
+    margin-bottom: 8px;
+}
+
+.harmonizacao__introducao p {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.harmonizacao__categorias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    list-style: none;
+}
+
+.harmonizacao__categoria {
+    min-height: 44px;
+    padding: 10px 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background-color: transparent;
+    color: var(--cor-verde);
+    border: 1px solid var(--cor-verde);
+    border-radius: 30px;
+
+    font-family: var(--fonte-texto);
+    font-size: 17px;
+    line-height: 1.4;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s,
+        color 0.2s,
+        border-color 0.2s;
+}
+
+.harmonizacao__categoria .icone {
+    width: 22px;
+    height: 22px;
+}
+
+.harmonizacao__categoria:hover {
+    color: var(--cor-ambar);
+    border-color: var(--cor-ambar);
+}
+
+.harmonizacao__categoria[aria-pressed="true"] {
+    background-color: var(--cor-ambar);
+    color: var(--cor-creme);
+    border-color: var(--cor-ambar);
+}
+
+.harmonizacao__categoria:focus-visible {
+    outline: 3px solid var(--cor-verde);
+    outline-offset: 3px;
+}
+
+.harmonizacao [data-categoria="frituras"] .icone {
+    --icone: url("../../assets/icons/fritas-icon.png");
+}
+
+.harmonizacao [data-categoria="carnes"] .icone {
+    --icone: url("../../assets/icons/carne-icon.png");
+}
+
+.harmonizacao [data-categoria="frios"] .icone {
+    --icone: url("../../assets/icons/queijo-icon.png");
+}
+
+.harmonizacao [data-categoria="sobremesas"] .icone {
+    --icone: url("../../assets/icons/bolo-icon.png");
+}
+
+.harmonizacao__sugestao {
+    margin-top: 24px;
+    padding: 20px 24px;
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    background-color: color-mix(in srgb, var(--cor-verde) 12%, transparent);
+    border-radius: 12px;
+}
+
+.harmonizacao__sugestao[hidden] {
+    display: none;
+}
+
+.harmonizacao__sugestao-icone {
+    width: 56px;
+    height: 56px;
+    color: var(--cor-ambar);
+}
+
+.harmonizacao__sugestao-titulo {
+    margin-bottom: 6px;
+    color: var(--cor-verde);
+
+    font-size: clamp(20px, 2vw, 24px);
+    line-height: 1.2;
+}
+
+.harmonizacao__sugestao-descricao {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .harmonizacao__categoria {
+        padding: 10px 16px;
+        font-size: 16px;
+    }
+
+    .harmonizacao__sugestao {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .harmonizacao__sugestao-icone {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (max-width: 480px) {
+    .harmonizacao__categorias {
+        gap: 8px;
+    }
+
+    .harmonizacao__sugestao {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .harmonizacao__categoria {
+        transition: none;
+    }
+}
