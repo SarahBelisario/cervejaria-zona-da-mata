@@ -42,6 +42,23 @@
           <p>Explore sabores, combine pratos e crie uma seleção com a sua cara.</p>
         </div>
 
+        <ol class="etapas" aria-label="Etapas da degustação">
+          <li class="etapas__item" data-estado="concluida">
+            <span class="etapas__marcador" aria-hidden="true">✓</span>
+            <span class="etapas__nome">1. Seu paladar</span>
+          </li>
+
+          <li class="etapas__item" data-estado="atual" aria-current="step">
+            <span class="etapas__marcador" aria-hidden="true">2</span>
+            <span class="etapas__nome">2. Sua seleção</span>
+          </li>
+
+          <li class="etapas__item" data-estado="pendente">
+            <span class="etapas__marcador" aria-hidden="true">3</span>
+            <span class="etapas__nome">3. Sua degustação</span>
+          </li>
+        </ol>
+
         <section class="selecao" aria-labelledby="titulo-selecao">
           <div class="selecao__introducao">
             <h2 id="titulo-selecao">Escolha seus rótulos</h2>
@@ -152,52 +169,52 @@
           <p class="selecao__status" role="status" aria-atomic="true">Nenhum rótulo selecionado.</p>
         </section>
 
-      <section class="harmonizacao" aria-labelledby="titulo-harmonizacao">
-        <div class="harmonizacao__introducao">
-          <h2 id="titulo-harmonizacao">Encontre a combinação ideal</h2>
-          <p id="descricao-harmonizacao">Selecione um petisco para ver nossas sugestões de harmonização.</p>
-        </div>
-
-        <ul class="harmonizacao__categorias" aria-describedby="descricao-harmonizacao">
-          <li>
-            <button class="harmonizacao__categoria" type="button" data-categoria="frituras" aria-pressed="false">
-              <span class="icone" aria-hidden="true"></span>
-              Frituras
-            </button>
-          </li>
-
-          <li>
-            <button class="harmonizacao__categoria" type="button" data-categoria="carnes" aria-pressed="false">
-              <span class="icone" aria-hidden="true"></span>
-              Carnes
-            </button>
-          </li>
-
-          <li>
-            <button class="harmonizacao__categoria" type="button" data-categoria="frios" aria-pressed="false">
-              <span class="icone" aria-hidden="true"></span>
-              Frios
-            </button>
-          </li>
-
-          <li>
-            <button class="harmonizacao__categoria" type="button" data-categoria="sobremesas" aria-pressed="false">
-              <span class="icone" aria-hidden="true"></span>
-              Sobremesas
-            </button>
-          </li>
-        </ul>
-
-        <div class="harmonizacao__sugestao" role="status" aria-atomic="true" hidden>
-          <span class="icone harmonizacao__sugestao-icone" aria-hidden="true"></span>
-
-          <div>
-            <h3 class="harmonizacao__sugestao-titulo"></h3>
-            <p class="harmonizacao__sugestao-descricao"></p>
+        <section class="harmonizacao" aria-labelledby="titulo-harmonizacao">
+          <div class="harmonizacao__introducao">
+            <h2 id="titulo-harmonizacao">Encontre a combinação ideal</h2>
+            <p id="descricao-harmonizacao">Selecione um petisco para ver nossas sugestões de harmonização.</p>
           </div>
-        </div>
+
+          <ul class="harmonizacao__categorias" aria-describedby="descricao-harmonizacao">
+            <li>
+              <button class="harmonizacao__categoria" type="button" data-categoria="frituras" aria-pressed="false">
+                <span class="icone" aria-hidden="true"></span>
+                Frituras
+              </button>
+            </li>
+
+            <li>
+              <button class="harmonizacao__categoria" type="button" data-categoria="carnes" aria-pressed="false">
+                <span class="icone" aria-hidden="true"></span>
+                Carnes
+              </button>
+            </li>
+
+            <li>
+              <button class="harmonizacao__categoria" type="button" data-categoria="frios" aria-pressed="false">
+                <span class="icone" aria-hidden="true"></span>
+                Frios
+              </button>
+            </li>
+
+            <li>
+              <button class="harmonizacao__categoria" type="button" data-categoria="sobremesas" aria-pressed="false">
+                <span class="icone" aria-hidden="true"></span>
+                Sobremesas
+              </button>
+            </li>
+          </ul>
+
+          <div class="harmonizacao__sugestao" role="status" aria-atomic="true" hidden>
+            <span class="icone harmonizacao__sugestao-icone" aria-hidden="true"></span>
+
+            <div>
+              <h3 class="harmonizacao__sugestao-titulo"></h3>
+              <p class="harmonizacao__sugestao-descricao"></p>
+            </div>
+          </div>
+        </section>
       </section>
-    </section>
 
       <aside class="consumo-responsavel" aria-label="Consumo responsável">
         <span
