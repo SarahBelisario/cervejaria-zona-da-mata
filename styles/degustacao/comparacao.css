@@ -1,0 +1,72 @@
+.comparacao {
+    max-width: 1320px;
+    margin: 32px auto 0;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+}
+
+.comparacao__botao {
+    min-height: 44px;
+    padding: 10px 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background-color: transparent;
+    color: var(--cor-verde);
+    border: 1px solid var(--cor-verde);
+    border-radius: 5px;
+
+    font-family: var(--fonte-texto);
+    font-size: 17px;
+    line-height: 1.4;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s,
+        color 0.2s,
+        border-color 0.2s;
+}
+
+.comparacao__botao .icone {
+    --icone: url("../../assets/icons/balance-icon.png");
+    width: 22px;
+    height: 22px;
+}
+
+.comparacao__botao:hover {
+    background-color: var(--cor-ambar);
+    color: var(--cor-carvao);
+    border-color: var(--cor-ambar);
+}
+
+.comparacao__botao:focus-visible {
+    outline: 3px solid var(--cor-verde);
+    outline-offset: 3px;
+}
+
+.comparacao__descricao {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+    .comparacao {
+        gap: 12px;
+    }
+
+    .comparacao__botao {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .comparacao__botao {
+        transition: none;
+    }
+}
