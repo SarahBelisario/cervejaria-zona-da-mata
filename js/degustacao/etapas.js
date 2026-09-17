@@ -1,3 +1,5 @@
+import { criarResultado } from "./resultado.js";
+
 const degustacao = document.querySelector(".degustacao");
 
 if (degustacao) {
@@ -71,16 +73,7 @@ if (degustacao) {
     }
 
     function montarResultado() {
-        listaResultado.replaceChildren(...escolhidas.map((cerveja) => {
-            const item = document.createElement("li");
-            const imagem = document.createElement("img");
-            imagem.src = cerveja.imagem;
-            imagem.alt = "";
-            const titulo = document.createElement("h3");
-            titulo.textContent = cerveja.nome;
-            item.append(imagem, titulo);
-            return item;
-        }));
+        listaResultado.replaceChildren(...escolhidas.map(criarResultado));
         pratoResultado.textContent = prato
             ? "Harmonização escolhida: " + prato.nome + "."
             : "Você não selecionou uma harmonização.";
