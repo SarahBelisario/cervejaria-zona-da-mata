@@ -1,0 +1,45 @@
+.navegacao {
+    max-width: 1320px;
+    margin: 32px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid color-mix(in srgb, var(--cor-verde) 25%, transparent);
+}
+
+.navegacao[hidden] {
+    display: none;
+}
+
+.navegacao__voltar {
+    min-height: 44px;
+    padding: 10px 4px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background-color: transparent;
+    color: var(--cor-verde);
+    border: none;
+
+    font-family: var(--fonte-texto);
+    font-size: 17px;
+    line-height: 1.4;
+    cursor: pointer;
+
+    transition: color 0.2s;
+}
+
+.navegacao__voltar:hover {
+    color: var(--cor-ambar);
+}
+
+.navegacao__voltar:focus-visible {
+    outline: 3px solid var(--cor-verde);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navegacao__voltar {
+        transition: none;
+    }
+}

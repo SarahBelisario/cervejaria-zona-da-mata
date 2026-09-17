@@ -14,5 +14,8 @@
 @import url(cerveja/catalogo.css);
 
 @import url(degustacao/introducao.css);
+@import url(degustacao/etapas.css);
 @import url(degustacao/selecao.css);
 @import url(degustacao/harmonizacao.css);
+@import url(degustacao/comparacao.css);
+@import url(degustacao/navegacao.css);
