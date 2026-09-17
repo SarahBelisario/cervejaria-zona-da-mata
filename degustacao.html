@@ -93,6 +93,7 @@
         </section>
 
         <section class="resultado" data-etapa="3" aria-labelledby="titulo-resultado" hidden>
+          <div class="resultado__principal">
           <h2 id="titulo-resultado" tabindex="-1">Sua sequência de degustação</h2>
           <ol class="resultado__lista" role="list"></ol>
           <template id="modelo-resultado">
@@ -116,7 +117,28 @@
               </article>
             </li>
           </template>
-          <p class="resultado__harmonizacao"></p>
+          </div>
+          <aside class="ficha" aria-labelledby="titulo-ficha">
+            <h2 id="titulo-ficha">Sua ficha</h2>
+            <p class="ficha__contador"></p>
+            <section class="ficha__bloco" aria-labelledby="titulo-ficha-harmonizacao">
+              <h3 id="titulo-ficha-harmonizacao">Harmonização</h3>
+              <div class="ficha__harmonizacao">
+                <img src="assets/icons/talher-verde-icon.png" alt="" width="40" height="48" />
+                <div>
+                  <p class="ficha__prato"></p>
+                  <p class="ficha__sugestao"></p>
+                </div>
+              </div>
+            </section>
+            <section class="ficha__bloco" aria-labelledby="titulo-ficha-exportar">
+              <h3 id="titulo-ficha-exportar">Leve sua seleção com você</h3>
+              <p>Guarde sua sequência, combinações e anotações em uma ficha da Zona da Mata.</p>
+              <button class="ficha__pdf" type="button">Gerar PDF</button>
+              <button class="ficha__salvar" type="button">Salvar anotações</button>
+              <p class="ficha__status" role="status" aria-atomic="true"></p>
+            </section>
+          </aside>
         </section>
 
         <div class="degustacao__conteudo" data-etapa="2" hidden>
