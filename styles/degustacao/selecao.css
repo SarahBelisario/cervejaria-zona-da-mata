@@ -38,7 +38,7 @@
 
     border: 1px solid var(--cor-verde);
     border-radius: 12px;
-    background-color: color-mix(in srgb, var(--cor-creme) 55%, white);
+    background-color: var(--cor-superficie);
 }
 
 .rotulo__imagem {
@@ -181,14 +181,6 @@
     outline-offset: 3px;
 }
 
-.selecao__status {
-    margin-top: 20px;
-    color: var(--cor-verde);
-
-    font-size: 16px;
-    line-height: 1.5;
-}
-
 @media (max-width: 900px) {
     .rotulo__conteudo {
         padding: 16px;
@@ -211,11 +203,6 @@
         padding: 20px;
     }
 
-    .selecao__status {
-        max-width: 560px;
-        margin-right: auto;
-        margin-left: auto;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {

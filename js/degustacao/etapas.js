@@ -4,6 +4,7 @@ import { atualizarFicha } from "./ficha.js";
 const degustacao = document.querySelector(".degustacao");
 
 if (degustacao) {
+    const nomesRespostas = ["intensidade", "amargor", "aromas"];
     const formulario = degustacao.querySelector(".paladar__formulario");
     const continuar = formulario.querySelector(".paladar__avancar");
     const paineis = degustacao.querySelectorAll("[data-etapa]");
@@ -18,9 +19,7 @@ if (degustacao) {
     let prato = null;
 
     function respostasCompletas() {
-        return ["intensidade", "amargor", "aromas"].every(
-            (nome) => formulario.querySelector('input[name="' + nome + '"]:checked'),
-        );
+        return nomesRespostas.every((nome) => formulario.querySelector(`input[name="${nome}"]:checked`));
     }
 
     function mostrarEtapa(numero, focar = true) {
@@ -58,16 +57,7 @@ if (degustacao) {
             (a, b) => pontos[b] - pontos[a] || Number(b === preferencia) - Number(a === preferencia),
         )[0];
         degustacao.querySelectorAll(".rotulo").forEach((rotulo) => {
-            let selo = rotulo.querySelector(".rotulo__recomendacao");
-            if (!selo) {
-                selo = document.createElement("span");
-                selo.className = "rotulo__recomendacao";
-                const estrela = document.createElement("span");
-                estrela.className = "icone rotulo__recomendacao-icone";
-                estrela.setAttribute("aria-hidden", "true");
-                selo.append(estrela, "Combina com seu paladar");
-                rotulo.prepend(selo);
-            }
+            const selo = rotulo.querySelector(".rotulo__recomendacao");
             selo.hidden = rotulo.querySelector("[data-cerveja]").dataset.cerveja !== indicada;
         });
     }
@@ -83,7 +73,7 @@ if (degustacao) {
     });
     formulario.addEventListener("submit", (evento) => {
         evento.preventDefault();
-        if (!respostasCompletas() || !formulario.reportValidity()) return;
+        if (!respostasCompletas()) return;
         paladarConcluido = true;
         recomendar();
         mostrarEtapa(2);

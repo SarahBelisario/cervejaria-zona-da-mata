@@ -45,7 +45,6 @@ function criarImpressao() {
     );
     pagina.append(cabecalho);
     const lista = elemento("ol", "impressao__lista");
-    lista.setAttribute("role", "list");
     selecao.forEach((cerveja, indice) => {
         const registro = obterRegistro(cerveja.chave);
         const item = elemento("li", "impressao__cerveja");
@@ -109,6 +108,7 @@ if (ficha) {
             await Promise.all([...pagina.querySelectorAll("img")].map((img) => img.decode()));
             await document.fonts.ready;
             status.textContent = 'Na janela de impressão, escolha "Salvar como PDF".';
+            window.addEventListener("afterprint", () => pagina.remove(), { once: true });
             window.print();
         } catch {
             pagina?.remove();

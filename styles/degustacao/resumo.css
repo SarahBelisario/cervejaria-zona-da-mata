@@ -19,7 +19,7 @@
     padding: 24px;
     border: 1px solid var(--cor-ambar);
     border-radius: 12px;
-    background-color: color-mix(in srgb, var(--cor-creme) 55%, white);
+    background-color: var(--cor-superficie);
 }
 
 .resumo__titulo {

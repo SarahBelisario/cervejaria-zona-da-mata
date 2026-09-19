@@ -1,16 +1,18 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="styles/index.css" />
     <link rel="icon" type="image/png" href="assets/icon-logo.png" />
-    <title>Zona da Mata</title>
+    <title>Degustação | Cervejaria Zona da Mata</title>
   </head>
 
   <body>
     <header>
-      <a href="#inicio"><img src="assets/titulo-zona-da-mata.png" alt="Cervejaria Zona da Mata" /></a>
+      <a href="home.html">
+        <img src="assets/titulo-zona-da-mata.png" alt="Cervejaria Zona da Mata — início" />
+      </a>
 
       <button
         class="menu-botao"
@@ -94,29 +96,29 @@
 
         <section class="resultado" data-etapa="3" aria-labelledby="titulo-resultado" hidden>
           <div class="resultado__principal">
-          <h2 id="titulo-resultado" tabindex="-1">Sua sequência de degustação</h2>
-          <ol class="resultado__lista" role="list"></ol>
-          <template id="modelo-resultado">
-            <li>
-              <article class="resultado__cerveja">
-                <div class="resultado__foto">
-                  <span class="resultado__numero" aria-hidden="true"></span>
-                  <img class="resultado__imagem" alt="" />
-                </div>
-                <div class="resultado__conteudo">
-                  <h3 class="resultado__nome"></h3>
-                  <p class="resultado__perfil"></p>
-                  <p class="resultado__orientacao"></p>
-                  <fieldset class="avaliacao">
-                    <legend class="avaliacao__legenda">Sua avaliação</legend>
-                    <div class="avaliacao__estrelas"></div>
-                  </fieldset>
-                  <label class="resultado__anotacoes-label">Suas anotações</label>
-                  <textarea class="resultado__anotacoes" rows="3" placeholder="Registre suas impressões…"></textarea>
-                </div>
-              </article>
-            </li>
-          </template>
+            <h2 id="titulo-resultado" tabindex="-1">Sua sequência de degustação</h2>
+            <ol class="resultado__lista"></ol>
+            <template id="modelo-resultado">
+              <li>
+                <article class="resultado__cerveja">
+                  <div class="resultado__foto">
+                    <span class="resultado__numero" aria-hidden="true"></span>
+                    <img class="resultado__imagem" alt="" />
+                  </div>
+                  <div class="resultado__conteudo">
+                    <h3 class="resultado__nome"></h3>
+                    <p class="resultado__perfil"></p>
+                    <p class="resultado__orientacao"></p>
+                    <fieldset class="avaliacao">
+                      <legend class="avaliacao__legenda">Sua avaliação</legend>
+                      <div class="avaliacao__estrelas"></div>
+                    </fieldset>
+                    <label class="resultado__anotacoes-label">Suas anotações</label>
+                    <textarea class="resultado__anotacoes" rows="3" placeholder="Registre suas impressões…"></textarea>
+                  </div>
+                </article>
+              </li>
+            </template>
           </div>
           <aside class="ficha" aria-labelledby="titulo-ficha">
             <h2 id="titulo-ficha">Sua ficha</h2>
@@ -191,6 +193,10 @@
 
                 <li>
                   <article class="rotulo" aria-labelledby="titulo-rotulo-ipa">
+                    <span class="rotulo__recomendacao" hidden>
+                      <span class="icone rotulo__recomendacao-icone" aria-hidden="true"></span>
+                      Combina com seu paladar
+                    </span>
                     <img
                       class="rotulo__imagem"
                       src="assets/img/garrafa-cerveja-edgar.png"
@@ -224,6 +230,10 @@
 
                 <li>
                   <article class="rotulo" aria-labelledby="titulo-rotulo-humberto">
+                    <span class="rotulo__recomendacao" hidden>
+                      <span class="icone rotulo__recomendacao-icone" aria-hidden="true"></span>
+                      Combina com seu paladar
+                    </span>
                     <img
                       class="rotulo__imagem"
                       src="assets/img/garrafa-cerveja-humberto.png"

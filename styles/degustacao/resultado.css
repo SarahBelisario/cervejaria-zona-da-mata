@@ -24,7 +24,7 @@
     overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--cor-verde) 30%, transparent);
     border-radius: 10px;
-    background-color: color-mix(in srgb, var(--cor-creme) 55%, white);
+    background-color: var(--cor-superficie);
 }
 
 .resultado__foto {

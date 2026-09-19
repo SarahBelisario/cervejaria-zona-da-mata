@@ -9,6 +9,7 @@
     --cor-ambar: #c98218;
     --cor-creme: #f5e9d2;
     --cor-verde: #384a36;
+    --cor-superficie: color-mix(in srgb, var(--cor-creme) 55%, white);
 
     --fonte-texto: Arial, sans-serif;
     --fonte-titulo: Georgia, serif;
