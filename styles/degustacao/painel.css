@@ -1,0 +1,122 @@
+.painel-flutuante__botao,
+.painel__fechar {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    body.painel-aberto {
+        overflow: hidden;
+    }
+
+    body.painel-aberto::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        background-color: color-mix(in srgb, var(--cor-carvao) 55%, transparent);
+    }
+
+    .painel-flutuante__botao {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 30;
+
+        width: 48px;
+        min-height: 48px;
+        padding: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background-color: var(--cor-ambar);
+        color: var(--cor-carvao);
+        border: 1px solid var(--cor-ambar);
+        border-radius: 999px;
+        box-shadow: 0 4px 14px color-mix(in srgb, var(--cor-carvao) 28%, transparent);
+
+        font: inherit;
+        font-weight: bold;
+        line-height: 1.2;
+        cursor: pointer;
+    }
+
+    .painel-flutuante__botao .icone {
+        width: 24px;
+        height: 24px;
+        color: var(--cor-creme);
+    }
+
+    .painel-flutuante__botao[aria-expanded="true"] {
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .painel-flutuante__botao:focus-visible,
+    .painel__fechar:focus-visible {
+        outline: 3px solid var(--cor-verde);
+        outline-offset: 3px;
+    }
+
+    .resumo__abrir-icone {
+        --icone: url("../../assets/icons/cerveja-icon-none.png");
+    }
+
+    .ficha__abrir-icone {
+        --icone: url("../../assets/icons/verificacao-da-lista-icon.png");
+    }
+
+    .painel__fechar {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 1;
+
+        width: 36px;
+        height: 36px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background-color: transparent;
+        color: var(--cor-verde);
+        border: 1px solid var(--cor-verde);
+        border-radius: 50%;
+
+        font: inherit;
+        font-size: 24px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .resumo,
+    .ficha {
+        display: none;
+        position: fixed;
+        inset: 16px;
+        z-index: 25;
+
+        width: auto;
+        max-width: none;
+        max-height: calc(100vh - 32px);
+        max-height: calc(100dvh - 32px);
+        margin: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        box-shadow: 0 8px 30px color-mix(in srgb, var(--cor-carvao) 30%, transparent);
+    }
+
+    .resumo.painel--aberto,
+    .ficha.painel--aberto {
+        display: block;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .painel-flutuante__botao,
+    .painel__fechar {
+        transition: none;
+    }
+}

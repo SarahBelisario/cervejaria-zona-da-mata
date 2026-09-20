@@ -26,6 +26,7 @@ if (degustacao) {
         if (numero > 1 && !paladarConcluido) return;
         if (numero === 3 && escolhidas.length === 0) return;
         etapa = numero;
+        document.dispatchEvent(new CustomEvent("degustacao:etapa", { detail: numero }));
         paineis.forEach((painel) => {
             painel.hidden = Number(painel.dataset.etapa) !== numero;
         });

@@ -120,7 +120,22 @@
               </li>
             </template>
           </div>
-          <aside class="ficha" aria-labelledby="titulo-ficha">
+
+          <button
+            class="painel-flutuante__botao ficha__abrir"
+            type="button"
+            data-painel-abrir
+            aria-controls="painel-ficha"
+            aria-expanded="false"
+            aria-label="Abrir sua ficha"
+          >
+            <span class="icone ficha__abrir-icone" aria-hidden="true"></span>
+          </button>
+
+          <aside id="painel-ficha" class="ficha" aria-labelledby="titulo-ficha">
+            <button class="painel__fechar" type="button" data-painel-fechar aria-label="Fechar sua ficha">
+              <span aria-hidden="true">×</span>
+            </button>
             <h2 id="titulo-ficha">Sua ficha</h2>
             <p class="ficha__contador"></p>
             <section class="ficha__bloco" aria-labelledby="titulo-ficha-harmonizacao">
@@ -331,7 +346,21 @@
 
           </div>
 
-          <aside class="resumo" aria-labelledby="titulo-resumo">
+          <button
+            class="painel-flutuante__botao resumo__abrir"
+            type="button"
+            data-painel-abrir
+            aria-controls="painel-resumo"
+            aria-expanded="false"
+            aria-label="Abrir sua seleção"
+          >
+            <span class="icone resumo__abrir-icone" aria-hidden="true"></span>
+          </button>
+
+          <aside id="painel-resumo" class="resumo" aria-labelledby="titulo-resumo">
+            <button class="painel__fechar" type="button" data-painel-fechar aria-label="Fechar sua seleção">
+              <span aria-hidden="true">×</span>
+            </button>
             <h2 id="titulo-resumo" class="resumo__titulo">Sua seleção</h2>
             <p class="resumo__contador" role="status" aria-atomic="true">Nenhum rótulo escolhido</p>
 
