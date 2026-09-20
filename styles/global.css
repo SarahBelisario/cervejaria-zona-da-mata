@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
 * {
     margin: 0;
     padding: 0;
@@ -11,7 +13,7 @@
     --cor-verde: #384a36;
     --cor-superficie: color-mix(in srgb, var(--cor-creme) 55%, white);
 
-    --fonte-texto: Arial, sans-serif;
+    --fonte-texto: "Inter", sans-serif;
     --fonte-titulo: Georgia, serif;
 }
 
