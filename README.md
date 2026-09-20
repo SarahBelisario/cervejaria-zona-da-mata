@@ -3,7 +3,7 @@
 Página web responsiva e moderna desenvolvida para a Cervejaria Zona da Mata. O projeto tem como foco a apresentação dos produtos com um design atraente e uma experiência interativa completa para a degustação de cervejas.
 
 ---
-🔗 **Acesse o projeto online:** [Cervejaria Zona da Mata]()
+🔗 **Acesse o projeto online:** [Cervejaria Zona da Mata](https://cervejaria-zona-da-mata.vercel.app/)
 
 <details>
   <summary>📸 Clique para ver as capturas de tela do projeto (Versão de celular)</summary>
