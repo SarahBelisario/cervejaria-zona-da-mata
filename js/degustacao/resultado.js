@@ -40,7 +40,6 @@ function carregarRegistros() {
             }
         }
     } catch {
-        // O armazenamento pode estar indisponível; os valores padrão serão usados.
     }
 
     return registros;

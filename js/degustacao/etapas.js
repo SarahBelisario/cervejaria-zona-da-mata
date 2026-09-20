@@ -52,7 +52,6 @@ if (degustacao) {
         const respostas = new FormData(formulario);
         const pontos = { pilsen: 0, ipa: 0, humberto: 0 };
         for (const valor of respostas.values()) pontos[valor] += 1;
-        // Em empate, a preferência de aromas decide a recomendação.
         const preferencia = respostas.get("aromas");
         const indicada = Object.keys(pontos).sort(
             (a, b) => pontos[b] - pontos[a] || Number(b === preferencia) - Number(a === preferencia),
