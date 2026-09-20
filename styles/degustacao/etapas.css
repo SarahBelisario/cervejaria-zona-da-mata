@@ -68,32 +68,57 @@
 }
 
 .etapas__item[data-estado="pendente"] {
-    opacity: 0.6;
+    color: color-mix(in srgb, var(--cor-carvao) 60%, transparent);
 }
 
 @media (max-width: 768px) {
     .etapas {
         margin-bottom: 32px;
-        gap: 10px;
+        gap: 0;
+        flex-wrap: nowrap;
     }
 
     .etapas__item {
-        font-size: 15px;
+        position: relative;
+        flex: 1;
+        justify-content: center;
+        gap: 0;
+        font-size: 0;
     }
 
     .etapas__item:not(:last-child)::after {
-        width: 32px;
-        margin-left: 8px;
-    }
-}
+        position: absolute;
+        top: 50%;
+        left: calc(50% + 24px);
+        z-index: 0;
 
-@media (max-width: 480px) {
-    .etapas {
-        flex-direction: column;
-        align-items: flex-start;
+        width: calc(100% - 48px);
+        height: 1px;
+        margin: 0;
+
+        background-color: #9b9c94;
+        transform: translateY(-50%);
     }
 
-    .etapas__item:not(:last-child)::after {
-        display: none;
+    .etapas__marcador {
+        position: relative;
+        z-index: 1;
+
+        width: 40px;
+        height: 40px;
+        background-color: var(--cor-creme);
+        font-size: 16px;
+    }
+
+    .etapas__nome {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
     }
 }
