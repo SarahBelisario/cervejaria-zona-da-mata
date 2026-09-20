@@ -86,6 +86,37 @@ function criarImpressao() {
     return pagina;
 }
 
+async function abrirJanelaImpressao(pagina) {
+    const janela = window.open("", "_blank");
+
+    if (!janela) throw new Error("A janela de impressão foi bloqueada.");
+
+    const folhaDeEstilo = new URL("styles/index.css", document.baseURI).href;
+    janela.document.write(`
+        <!doctype html>
+        <html lang="pt-BR">
+          <head>
+            <meta charset="UTF-8" />
+            <title>Minha degustação | Zona da Mata</title>
+            <link rel="stylesheet" href="${folhaDeEstilo}" />
+          </head>
+          <body></body>
+        </html>
+    `);
+    janela.document.close();
+    janela.document.body.append(pagina);
+
+    const folha = janela.document.querySelector('link[rel="stylesheet"]');
+    if (!folha.sheet) {
+        await new Promise((resolver, rejeitar) => {
+            folha.addEventListener("load", resolver, { once: true });
+            folha.addEventListener("error", rejeitar, { once: true });
+        });
+    }
+
+    return janela;
+}
+
 if (ficha) {
     const status = ficha.querySelector(".ficha__status");
     const botaoPdf = ficha.querySelector(".ficha__pdf");
@@ -101,17 +132,18 @@ if (ficha) {
         if (!selecao.length) return;
         botaoPdf.disabled = true;
         let pagina;
+        let janela;
         try {
-            document.querySelector(".impressao")?.remove();
             pagina = criarImpressao();
-            document.body.append(pagina);
-            await Promise.all([...pagina.querySelectorAll("img")].map((img) => img.decode()));
-            await document.fonts.ready;
+            janela = await abrirJanelaImpressao(pagina);
+            await Promise.all([...janela.document.images].map((img) => img.decode()));
+            await janela.document.fonts.ready;
             status.textContent = 'Na janela de impressão, escolha "Salvar como PDF".';
-            window.addEventListener("afterprint", () => pagina.remove(), { once: true });
-            window.print();
+            janela.focus();
+            janela.print();
         } catch {
             pagina?.remove();
+            janela?.close();
             status.textContent = "Não foi possível preparar a ficha. Tente novamente.";
         } finally {
             botaoPdf.disabled = false;

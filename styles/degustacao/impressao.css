@@ -8,10 +8,6 @@
         margin: 14mm;
     }
 
-    body:has(> .impressao) > :not(.impressao) {
-        display: none !important;
-    }
-
     .impressao {
         display: block;
         padding: 8mm;
