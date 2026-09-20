@@ -78,6 +78,14 @@
     list-style: none;
 }
 
+.rodape__redes-lista a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+}
+
 @media (max-width: 1100px) {
     .rodape {
         padding: 24px;
