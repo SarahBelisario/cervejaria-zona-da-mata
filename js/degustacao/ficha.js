@@ -1,5 +1,6 @@
 import { obterRegistro, salvarRegistros } from "./resultado.js";
 import { elemento, imagem } from "../utils/dom.js";
+import { NOTA_MAXIMA } from "./constantes.js";
 
 const ficha = document.querySelector(".ficha");
 let selecao = [];
@@ -28,9 +29,9 @@ function criarCabecalho() {
 
 function criarEstrelas(nota) {
     const estrelas = elemento("div", "impressao__estrelas");
-    estrelas.setAttribute("aria-label", nota ? "Avaliação: " + nota + " de 5" : "Sem avaliação");
+    estrelas.setAttribute("aria-label", nota ? "Avaliação: " + nota + " de " + NOTA_MAXIMA : "Sem avaliação");
 
-    for (let posicao = 1; posicao <= 5; posicao += 1) {
+    for (let posicao = 1; posicao <= NOTA_MAXIMA; posicao += 1) {
         const estrela = elemento("span", "icone impressao__estrela");
         estrela.classList.toggle("impressao__estrela--preenchida", posicao <= nota);
         estrela.setAttribute("aria-hidden", "true");

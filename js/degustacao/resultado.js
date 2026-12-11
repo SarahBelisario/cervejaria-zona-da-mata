@@ -1,5 +1,6 @@
 import { CERVEJAS } from "../dados/cervejas.js";
 import { elemento } from "../utils/dom.js";
+import { NOTA_MAXIMA } from "./constantes.js";
 
 const CHAVE_ARMAZENAMENTO = "zona-da-mata:avaliacoes:v1";
 
@@ -8,7 +9,7 @@ function registroValido(registro) {
         registro &&
         Number.isInteger(registro.nota) &&
         registro.nota >= 0 &&
-        registro.nota <= 5 &&
+        registro.nota <= NOTA_MAXIMA &&
         typeof registro.anotacoes === "string"
     );
 }
@@ -105,7 +106,7 @@ function preencherAvaliacao(item, cerveja, registro) {
 
     item.querySelector(".avaliacao__legenda").textContent = `Sua avaliação de ${cerveja.nome}`;
 
-    for (let nota = 1; nota <= 5; nota += 1) {
+    for (let nota = 1; nota <= NOTA_MAXIMA; nota += 1) {
         estrelas.append(criarOpcaoEstrela(cerveja, nota, registro, escolherNota));
     }
 

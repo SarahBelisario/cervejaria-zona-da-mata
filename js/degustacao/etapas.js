@@ -1,5 +1,17 @@
 import { criarResultado } from "./resultado.js";
 import { atualizarFicha } from "./ficha.js";
+import { ETAPA_PALADAR, ETAPA_SELECAO, ETAPA_RESULTADO } from "./constantes.js";
+
+const TITULOS_DAS_ETAPAS = {
+    [ETAPA_PALADAR]: "#titulo-paladar",
+    [ETAPA_SELECAO]: "#titulo-selecao",
+    [ETAPA_RESULTADO]: "#titulo-resultado",
+};
+
+const TEXTOS_DE_VOLTAR = {
+    [ETAPA_SELECAO]: "Voltar ao paladar",
+    [ETAPA_RESULTADO]: "Voltar à seleção",
+};
 
 const degustacao = document.querySelector(".degustacao");
 
@@ -13,7 +25,7 @@ if (degustacao) {
     const voltar = navegacao.querySelector("button");
     const textoVoltar = navegacao.querySelector(".navegacao__texto");
     const listaResultado = degustacao.querySelector(".resultado__lista");
-    let etapa = 1;
+    let etapa = ETAPA_PALADAR;
     let paladarConcluido = false;
     let escolhidas = [];
     let prato = null;
@@ -22,30 +34,44 @@ if (degustacao) {
         return nomesRespostas.every((nome) => formulario.querySelector(`input[name="${nome}"]:checked`));
     }
 
+    function etapaDisponivel(numero) {
+        if (numero > ETAPA_PALADAR && !paladarConcluido) return false;
+        if (numero === ETAPA_RESULTADO && escolhidas.length === 0) return false;
+        return true;
+    }
+
+    function estadoDoIndicador(posicao, atual) {
+        if (posicao < atual) return "concluida";
+        if (posicao === atual) return "atual";
+        return "pendente";
+    }
+
+    function atualizarIndicadores(numero) {
+        indicadores.forEach((item, indice) => {
+            const posicao = indice + 1;
+            item.dataset.estado = estadoDoIndicador(posicao, numero);
+            item.querySelector(".etapas__marcador").textContent = posicao < numero ? "✓" : String(posicao);
+            if (posicao === numero) item.setAttribute("aria-current", "step");
+            else item.removeAttribute("aria-current");
+        });
+    }
+
+    function focarTitulo(numero) {
+        degustacao.querySelector(TITULOS_DAS_ETAPAS[numero]).focus({ preventScroll: true });
+        degustacao.querySelector(".etapas").scrollIntoView({ block: "start" });
+    }
+
     function mostrarEtapa(numero, focar = true) {
-        if (numero > 1 && !paladarConcluido) return;
-        if (numero === 3 && escolhidas.length === 0) return;
+        if (!etapaDisponivel(numero)) return;
         etapa = numero;
         document.dispatchEvent(new CustomEvent("degustacao:etapa", { detail: numero }));
         paineis.forEach((painel) => {
             painel.hidden = Number(painel.dataset.etapa) !== numero;
         });
-        indicadores.forEach((item, indice) => {
-            const posicao = indice + 1;
-            item.dataset.estado = posicao < numero ? "concluida" : posicao === numero ? "atual" : "pendente";
-            item.querySelector(".etapas__marcador").textContent = posicao < numero ? "✓" : String(posicao);
-            if (posicao === numero) item.setAttribute("aria-current", "step");
-            else item.removeAttribute("aria-current");
-        });
-        navegacao.hidden = numero === 1;
-        textoVoltar.textContent = numero === 3 ? "Voltar à seleção" : "Voltar ao paladar";
-        if (focar) {
-            const titulo = degustacao.querySelector(
-                numero === 1 ? "#titulo-paladar" : numero === 2 ? "#titulo-selecao" : "#titulo-resultado",
-            );
-            titulo.focus({ preventScroll: true });
-            degustacao.querySelector(".etapas").scrollIntoView({ block: "start" });
-        }
+        atualizarIndicadores(numero);
+        navegacao.hidden = numero === ETAPA_PALADAR;
+        textoVoltar.textContent = TEXTOS_DE_VOLTAR[numero] ?? "";
+        if (focar) focarTitulo(numero);
     }
 
     function recomendar() {
@@ -76,7 +102,7 @@ if (degustacao) {
         if (!respostasCompletas()) return;
         paladarConcluido = true;
         recomendar();
-        mostrarEtapa(2);
+        mostrarEtapa(ETAPA_SELECAO);
     });
     document.addEventListener("selecao:alterada", (evento) => {
         escolhidas = evento.detail;
@@ -85,13 +111,13 @@ if (degustacao) {
         prato = evento.detail;
     });
     degustacao.querySelector(".resumo__botao").addEventListener("click", () => {
-        if (etapa !== 2 || !paladarConcluido || escolhidas.length === 0) return;
+        if (etapa !== ETAPA_SELECAO || !paladarConcluido || escolhidas.length === 0) return;
         montarResultado();
-        mostrarEtapa(3);
+        mostrarEtapa(ETAPA_RESULTADO);
     });
     voltar.addEventListener("click", () => {
-        if (etapa > 1) mostrarEtapa(etapa - 1);
+        if (etapa > ETAPA_PALADAR) mostrarEtapa(etapa - 1);
     });
     continuar.disabled = !respostasCompletas();
-    mostrarEtapa(1, false);
+    mostrarEtapa(ETAPA_PALADAR, false);
 }
