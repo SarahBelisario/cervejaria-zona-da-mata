@@ -1,25 +1,27 @@
+import { CERVEJAS } from "../dados/cervejas.js";
+
 const harmonizacao = document.querySelector(".harmonizacao");
 
 if (harmonizacao) {
     const combinacoes = {
         frituras: {
             nome: "Frituras",
-            cerveja: "Pilsen do Wilmar",
+            cerveja: CERVEJAS.pilsen.nome,
             descricao: "Leve e refrescante, limpa o paladar entre uma fritura e outra.",
         },
         carnes: {
             nome: "Carnes",
-            cerveja: "IPA Edgard",
+            cerveja: CERVEJAS.ipa.nome,
             descricao: "O amargor e as notas cítricas acompanham o tempero das carnes.",
         },
         frios: {
             nome: "Frios",
-            cerveja: "Pilsen do Wilmar",
+            cerveja: CERVEJAS.pilsen.nome,
             descricao: "Suave, acompanha os frios sem cobrir o sabor do queijo e das azeitonas.",
         },
         sobremesas: {
             nome: "Sobremesas",
-            cerveja: "Humberto Malte",
+            cerveja: CERVEJAS.humberto.nome,
             descricao: "As notas de café e malte torrado encontram o chocolate.",
         },
     };

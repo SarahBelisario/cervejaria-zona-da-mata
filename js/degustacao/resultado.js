@@ -1,20 +1,4 @@
-const PERFIS = Object.freeze({
-    pilsen: {
-        imagem: "assets/img/pilsen-do-wilmar-com-logo.jpg",
-        perfil: "Leve e refrescante",
-        orientacao: "Explore a leveza do malte e o final refrescante.",
-    },
-    ipa: {
-        imagem: "assets/img/ipa-edgard-com-logo.jpg",
-        perfil: "Aromática e intensa",
-        orientacao: "Explore as notas cítricas e o amargor marcante.",
-    },
-    humberto: {
-        imagem: "assets/img/humberto-malte-com-logo.jpg",
-        perfil: "Encorpada e cremosa",
-        orientacao: "Perceba as notas de café, chocolate e malte torrado.",
-    },
-});
+import { CERVEJAS } from "../dados/cervejas.js";
 
 const CHAVE_ARMAZENAMENTO = "zona-da-mata:avaliacoes:v1";
 
@@ -34,7 +18,7 @@ function carregarRegistros() {
     try {
         const salvos = JSON.parse(localStorage.getItem(CHAVE_ARMAZENAMENTO) || "{}");
 
-        for (const chave of Object.keys(PERFIS)) {
+        for (const chave of Object.keys(CERVEJAS)) {
             if (registroValido(salvos?.[chave])) {
                 registros.set(chave, salvos[chave]);
             }
@@ -52,21 +36,13 @@ export function salvarRegistros() {
 }
 
 export function obterRegistro(chave) {
-    const perfil = PERFIS[chave];
-
-    if (!perfil) return null;
-
-    return {
-        ...perfil,
-        ...(registros.get(chave) || { nota: 0, anotacoes: "" }),
-    };
+    return registros.get(chave) || { nota: 0, anotacoes: "" };
 }
 
 export function criarResultado(cerveja, indice) {
-    const perfil = PERFIS[cerveja.chave];
     const modelo = document.querySelector("#modelo-resultado");
 
-    if (!perfil || !modelo) return null;
+    if (!modelo) return null;
 
     if (!registros.has(cerveja.chave)) {
         registros.set(cerveja.chave, { nota: 0, anotacoes: "" });
@@ -86,12 +62,12 @@ export function criarResultado(cerveja, indice) {
     item.querySelector(".resultado__numero").textContent = String(indice + 1);
 
     const imagem = item.querySelector(".resultado__imagem");
-    imagem.src = perfil.imagem;
+    imagem.src = cerveja.imagens.rotulo;
     imagem.alt = `Garrafa e copo de ${cerveja.nome}`;
 
-    item.querySelector(".resultado__perfil").textContent = perfil.perfil;
+    item.querySelector(".resultado__perfil").textContent = cerveja.perfil;
     item.querySelector(".resultado__orientacao").textContent =
-        indice === 0 ? `Comece por este rótulo. ${perfil.orientacao}` : perfil.orientacao;
+        indice === 0 ? `Comece por este rótulo. ${cerveja.orientacao}` : cerveja.orientacao;
     item.querySelector(".avaliacao__legenda").textContent = `Sua avaliação de ${cerveja.nome}`;
 
     function atualizarEstrelas(nota) {

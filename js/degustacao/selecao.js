@@ -1,13 +1,9 @@
+import { obterCerveja } from "../dados/cervejas.js";
+
 const selecao = document.querySelector(".selecao");
 const resumo = document.querySelector(".resumo");
 
 if (selecao && resumo) {
-    const cervejas = {
-        pilsen: { nome: "Pilsen do Wilmar", imagem: "assets/img/garrafa-cerveja-wilmar.png", ordem: 1 },
-        ipa: { nome: "IPA Edgard", imagem: "assets/img/garrafa-cerveja-edgar.png", ordem: 2 },
-        humberto: { nome: "Humberto Malte", imagem: "assets/img/garrafa-cerveja-humberto.png", ordem: 3 },
-    };
-
     const escolhidas = new Set();
 
     const botoes = selecao.querySelectorAll(".rotulo__botao");
@@ -23,13 +19,13 @@ if (selecao && resumo) {
     const avancar = resumo.querySelector(".resumo__botao");
 
     function criarItem(chave) {
-        const cerveja = cervejas[chave];
+        const cerveja = obterCerveja(chave);
 
         const item = document.createElement("li");
         item.className = "resumo__item";
 
         const imagem = document.createElement("img");
-        imagem.src = cerveja.imagem;
+        imagem.src = cerveja.imagens.garrafa;
         imagem.alt = "";
 
         const nome = document.createElement("span");
@@ -55,7 +51,7 @@ if (selecao && resumo) {
         marcador.textContent = String(posicao);
 
         const nome = document.createElement("span");
-        nome.textContent = cervejas[chave].nome;
+        nome.textContent = obterCerveja(chave).nome;
 
         passo.append(marcador, nome);
         return passo;
@@ -72,7 +68,7 @@ if (selecao && resumo) {
         lista.replaceChildren(...[...escolhidas].map(criarItem));
         vazio.hidden = total > 0;
 
-        const ordenadas = [...escolhidas].sort((a, b) => cervejas[a].ordem - cervejas[b].ordem);
+        const ordenadas = [...escolhidas].sort((a, b) => obterCerveja(a).ordem - obterCerveja(b).ordem);
         sequencia.replaceChildren(...ordenadas.map((chave, indice) => criarPasso(chave, indice + 1)));
         sequencia.hidden = total < 2;
         sequenciaVazia.hidden = total >= 2;
@@ -80,7 +76,7 @@ if (selecao && resumo) {
 
         avancar.disabled = total === 0;
         document.dispatchEvent(new CustomEvent("selecao:alterada", {
-            detail: ordenadas.map((chave) => ({ chave, ...cervejas[chave] })),
+            detail: ordenadas.map(obterCerveja),
         }));
 
         botoes.forEach((botao) => {

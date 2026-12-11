@@ -30,11 +30,6 @@ function imagem(caminho, classe, descricao = "") {
 }
 
 function criarImpressao() {
-    const garrafas = {
-        pilsen: "cerveja-garrafa-wilmar-sem-fundo.png",
-        ipa: "cerveja-garrafa-edgar-sem-fundo.png",
-        humberto: "cerveja-garrafa-humberto-sem-fundo.png",
-    };
     const pagina = elemento("section", "impressao");
     pagina.setAttribute("aria-label", "Ficha de degustação para impressão");
     const cabecalho = elemento("div", "impressao__cabecalho");
@@ -51,8 +46,8 @@ function criarImpressao() {
         const conteudo = elemento("div", "impressao__conteudo");
         conteudo.append(
             elemento("h2", "", (indice + 1) + ". " + cerveja.nome),
-            elemento("p", "", registro.perfil),
-            elemento("p", "impressao__orientacao", registro.orientacao),
+            elemento("p", "", cerveja.perfil),
+            elemento("p", "impressao__orientacao", cerveja.orientacao),
         );
         const estrelas = elemento("div", "impressao__estrelas");
         estrelas.setAttribute("aria-label", registro.nota ? "Avaliação: " + registro.nota + " de 5" : "Sem avaliação");
@@ -64,7 +59,7 @@ function criarImpressao() {
         }
         conteudo.append(estrelas, elemento("p", "impressao__rotulo", "Suas anotações"));
         conteudo.append(elemento("p", "impressao__anotacoes", registro.anotacoes || "Ainda sem anotações."));
-        item.append(imagem("assets/img/" + garrafas[cerveja.chave], "impressao__garrafa"), conteudo);
+        item.append(imagem(cerveja.imagens.garrafaSemFundo, "impressao__garrafa"), conteudo);
         lista.append(item);
     });
     pagina.append(lista);
