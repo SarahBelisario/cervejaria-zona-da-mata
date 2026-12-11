@@ -26,6 +26,8 @@ function carregarRegistros() {
             }
         }
     } catch {
+        // Dados corrompidos ou localStorage indisponível (ex.: modo privado):
+        // seguimos sem avaliações salvas em vez de quebrar a página.
     }
 
     return registros;
