@@ -14,23 +14,25 @@ function registroValido(registro) {
     );
 }
 
-function carregarRegistros() {
+function lerRegistrosSalvos() {
+    const salvos = JSON.parse(localStorage.getItem(CHAVE_ARMAZENAMENTO) || "{}");
     const registros = new Map();
 
-    try {
-        const salvos = JSON.parse(localStorage.getItem(CHAVE_ARMAZENAMENTO) || "{}");
-
-        for (const chave of Object.keys(CERVEJAS)) {
-            if (registroValido(salvos?.[chave])) {
-                registros.set(chave, salvos[chave]);
-            }
+    for (const chave of Object.keys(CERVEJAS)) {
+        if (registroValido(salvos?.[chave])) {
+            registros.set(chave, salvos[chave]);
         }
-    } catch {
-        // Dados corrompidos ou localStorage indisponível (ex.: modo privado):
-        // seguimos sem avaliações salvas em vez de quebrar a página.
     }
 
     return registros;
+}
+
+function carregarRegistros() {
+    try {
+        return lerRegistrosSalvos();
+    } catch {
+        return new Map();
+    }
 }
 
 const registros = carregarRegistros();
