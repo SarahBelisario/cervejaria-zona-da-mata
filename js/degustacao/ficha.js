@@ -5,10 +5,10 @@ import { NOTA_MAXIMA } from "./constantes.js";
 const ficha = document.querySelector(".ficha");
 
 export function atualizarFicha(cervejas, prato) {
-    ficha.querySelector(".ficha__contador").textContent =
-        cervejas.length + (cervejas.length === 1 ? " rótulo selecionado" : " rótulos selecionados");
+    const rotulos = cervejas.length === 1 ? "rótulo selecionado" : "rótulos selecionados";
+    ficha.querySelector(".ficha__contador").textContent = `${cervejas.length} ${rotulos}`;
     ficha.querySelector(".ficha__prato").textContent = prato?.nome || "Nenhuma escolhida";
-    ficha.querySelector(".ficha__sugestao").textContent = prato ? "Sugestão: " + prato.cerveja + "." : "";
+    ficha.querySelector(".ficha__sugestao").textContent = prato ? `Sugestão: ${prato.cerveja}.` : "";
     ficha.querySelector(".ficha__harmonizacao img").hidden = !prato;
     ficha.querySelector(".ficha__status").textContent = "";
 }
@@ -25,7 +25,7 @@ function criarCabecalho() {
 
 function criarEstrelas(nota) {
     const estrelas = elemento("div", "impressao__estrelas");
-    estrelas.setAttribute("aria-label", nota ? "Avaliação: " + nota + " de " + NOTA_MAXIMA : "Sem avaliação");
+    estrelas.setAttribute("aria-label", nota ? `Avaliação: ${nota} de ${NOTA_MAXIMA}` : "Sem avaliação");
 
     for (let posicao = 1; posicao <= NOTA_MAXIMA; posicao += 1) {
         const estrela = elemento("span", "icone impressao__estrela");
@@ -41,7 +41,7 @@ function criarItemCerveja(cerveja, indice) {
     const registro = obterRegistro(cerveja.chave);
     const conteudo = elemento("div", "impressao__conteudo");
     conteudo.append(
-        elemento("h2", "", (indice + 1) + ". " + cerveja.nome),
+        elemento("h2", "", `${indice + 1}. ${cerveja.nome}`),
         elemento("p", "", cerveja.perfil),
         elemento("p", "impressao__orientacao", cerveja.orientacao),
         criarEstrelas(registro.nota),
@@ -66,7 +66,7 @@ function criarHarmonizacao(prato) {
         elemento("h2", "", "Harmonização escolhida"),
         elemento("p", "", prato?.nome || "Nenhuma escolhida"),
     );
-    if (prato) texto.append(elemento("p", "", "Sugestão: " + prato.cerveja + "."));
+    if (prato) texto.append(elemento("p", "", `Sugestão: ${prato.cerveja}.`));
 
     const harmonizacao = elemento("div", "impressao__harmonizacao");
     harmonizacao.append(imagem("assets/icons/talher-verde-icon.png", "impressao__talher"), texto);
