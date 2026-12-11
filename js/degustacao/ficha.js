@@ -16,55 +16,84 @@ export function atualizarFicha(cervejas, prato) {
     ficha.querySelector(".ficha__status").textContent = "";
 }
 
-function criarImpressao() {
-    const pagina = elemento("section", "impressao");
-    pagina.setAttribute("aria-label", "Ficha de degustação para impressão");
+function criarCabecalho() {
     const cabecalho = elemento("div", "impressao__cabecalho");
     cabecalho.append(
         imagem("assets/titulo-zona-da-mata-escura.png", "impressao__marca", "Cervejaria Zona da Mata"),
         elemento("h1", "", "Minha degustação"),
         elemento("p", "", "Uma seleção de sabores para você explorar."),
     );
-    pagina.append(cabecalho);
+    return cabecalho;
+}
+
+function criarEstrelas(nota) {
+    const estrelas = elemento("div", "impressao__estrelas");
+    estrelas.setAttribute("aria-label", nota ? "Avaliação: " + nota + " de 5" : "Sem avaliação");
+
+    for (let posicao = 1; posicao <= 5; posicao += 1) {
+        const estrela = elemento("span", "icone impressao__estrela");
+        estrela.classList.toggle("impressao__estrela--preenchida", posicao <= nota);
+        estrela.setAttribute("aria-hidden", "true");
+        estrelas.append(estrela);
+    }
+
+    return estrelas;
+}
+
+function criarItemCerveja(cerveja, indice) {
+    const registro = obterRegistro(cerveja.chave);
+    const conteudo = elemento("div", "impressao__conteudo");
+    conteudo.append(
+        elemento("h2", "", (indice + 1) + ". " + cerveja.nome),
+        elemento("p", "", cerveja.perfil),
+        elemento("p", "impressao__orientacao", cerveja.orientacao),
+        criarEstrelas(registro.nota),
+        elemento("p", "impressao__rotulo", "Suas anotações"),
+        elemento("p", "impressao__anotacoes", registro.anotacoes || "Ainda sem anotações."),
+    );
+
+    const item = elemento("li", "impressao__cerveja");
+    item.append(imagem(cerveja.imagens.garrafaSemFundo, "impressao__garrafa"), conteudo);
+    return item;
+}
+
+function criarListaCervejas(cervejas) {
     const lista = elemento("ol", "impressao__lista");
-    selecao.forEach((cerveja, indice) => {
-        const registro = obterRegistro(cerveja.chave);
-        const item = elemento("li", "impressao__cerveja");
-        const conteudo = elemento("div", "impressao__conteudo");
-        conteudo.append(
-            elemento("h2", "", (indice + 1) + ". " + cerveja.nome),
-            elemento("p", "", cerveja.perfil),
-            elemento("p", "impressao__orientacao", cerveja.orientacao),
-        );
-        const estrelas = elemento("div", "impressao__estrelas");
-        estrelas.setAttribute("aria-label", registro.nota ? "Avaliação: " + registro.nota + " de 5" : "Sem avaliação");
-        for (let nota = 1; nota <= 5; nota += 1) {
-            const estrela = elemento("span", "icone impressao__estrela");
-            estrela.classList.toggle("impressao__estrela--preenchida", nota <= registro.nota);
-            estrela.setAttribute("aria-hidden", "true");
-            estrelas.append(estrela);
-        }
-        conteudo.append(estrelas, elemento("p", "impressao__rotulo", "Suas anotações"));
-        conteudo.append(elemento("p", "impressao__anotacoes", registro.anotacoes || "Ainda sem anotações."));
-        item.append(imagem(cerveja.imagens.garrafaSemFundo, "impressao__garrafa"), conteudo);
-        lista.append(item);
-    });
-    pagina.append(lista);
-    const prato = elemento("div", "impressao__harmonizacao");
+    lista.append(...cervejas.map(criarItemCerveja));
+    return lista;
+}
+
+function criarHarmonizacao(prato) {
     const texto = elemento("div");
     texto.append(
         elemento("h2", "", "Harmonização escolhida"),
-        elemento("p", "", harmonizacao?.nome || "Nenhuma escolhida"),
+        elemento("p", "", prato?.nome || "Nenhuma escolhida"),
     );
-    if (harmonizacao) texto.append(elemento("p", "", "Sugestão: " + harmonizacao.cerveja + "."));
-    prato.append(imagem("assets/icons/talher-verde-icon.png", "impressao__talher"), texto);
-    pagina.append(prato);
+    if (prato) texto.append(elemento("p", "", "Sugestão: " + prato.cerveja + "."));
+
+    const harmonizacao = elemento("div", "impressao__harmonizacao");
+    harmonizacao.append(imagem("assets/icons/talher-verde-icon.png", "impressao__talher"), texto);
+    return harmonizacao;
+}
+
+function criarRodape() {
     const rodape = elemento("div", "impressao__rodape");
     rodape.append(
         elemento("p", "", "Cataguases — MG"),
         elemento("p", "", "Beba com sabor. Beba com responsabilidade. +18"),
     );
-    pagina.append(rodape);
+    return rodape;
+}
+
+function criarImpressao() {
+    const pagina = elemento("section", "impressao");
+    pagina.setAttribute("aria-label", "Ficha de degustação para impressão");
+    pagina.append(
+        criarCabecalho(),
+        criarListaCervejas(selecao),
+        criarHarmonizacao(harmonizacao),
+        criarRodape(),
+    );
     return pagina;
 }
 
