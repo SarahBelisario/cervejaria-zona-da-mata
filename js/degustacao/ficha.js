@@ -3,12 +3,8 @@ import { elemento, imagem } from "../utils/dom.js";
 import { NOTA_MAXIMA } from "./constantes.js";
 
 const ficha = document.querySelector(".ficha");
-let selecao = [];
-let harmonizacao = null;
 
 export function atualizarFicha(cervejas, prato) {
-    selecao = cervejas;
-    harmonizacao = prato;
     ficha.querySelector(".ficha__contador").textContent =
         cervejas.length + (cervejas.length === 1 ? " rótulo selecionado" : " rótulos selecionados");
     ficha.querySelector(".ficha__prato").textContent = prato?.nome || "Nenhuma escolhida";
@@ -86,13 +82,13 @@ function criarRodape() {
     return rodape;
 }
 
-function criarImpressao() {
+function criarImpressao(cervejas, prato) {
     const pagina = elemento("section", "impressao");
     pagina.setAttribute("aria-label", "Ficha de degustação para impressão");
     pagina.append(
         criarCabecalho(),
-        criarListaCervejas(selecao),
-        criarHarmonizacao(harmonizacao),
+        criarListaCervejas(cervejas),
+        criarHarmonizacao(prato),
         criarRodape(),
     );
     return pagina;
@@ -129,9 +125,30 @@ async function abrirJanelaImpressao(pagina) {
     return janela;
 }
 
-if (ficha) {
+async function imprimirFicha(cervejas, prato, status) {
+    let pagina;
+    let janela;
+    try {
+        pagina = criarImpressao(cervejas, prato);
+        janela = await abrirJanelaImpressao(pagina);
+        await Promise.all([...janela.document.images].map((img) => img.decode()));
+        await janela.document.fonts.ready;
+        status.textContent = 'Na janela de impressão, escolha "Salvar como PDF".';
+        janela.focus();
+        janela.print();
+    } catch {
+        pagina?.remove();
+        janela?.close();
+        status.textContent = "Não foi possível preparar a ficha. Tente novamente.";
+    }
+}
+
+export function iniciarFicha(obterDegustacao) {
+    if (!ficha) return;
+
     const status = ficha.querySelector(".ficha__status");
     const botaoPdf = ficha.querySelector(".ficha__pdf");
+
     ficha.querySelector(".ficha__salvar").addEventListener("click", () => {
         try {
             salvarRegistros();
@@ -140,25 +157,13 @@ if (ficha) {
             status.textContent = "Não foi possível salvar neste navegador. Você ainda pode gerar o PDF.";
         }
     });
+
     botaoPdf.addEventListener("click", async () => {
-        if (!selecao.length) return;
+        const { cervejas, prato } = obterDegustacao();
+        if (!cervejas.length) return;
+
         botaoPdf.disabled = true;
-        let pagina;
-        let janela;
-        try {
-            pagina = criarImpressao();
-            janela = await abrirJanelaImpressao(pagina);
-            await Promise.all([...janela.document.images].map((img) => img.decode()));
-            await janela.document.fonts.ready;
-            status.textContent = 'Na janela de impressão, escolha "Salvar como PDF".';
-            janela.focus();
-            janela.print();
-        } catch {
-            pagina?.remove();
-            janela?.close();
-            status.textContent = "Não foi possível preparar a ficha. Tente novamente.";
-        } finally {
-            botaoPdf.disabled = false;
-        }
+        await imprimirFicha(cervejas, prato, status);
+        botaoPdf.disabled = false;
     });
 }

@@ -1,5 +1,5 @@
 import { criarResultado } from "./resultado.js";
-import { atualizarFicha } from "./ficha.js";
+import { atualizarFicha, iniciarFicha } from "./ficha.js";
 import { ETAPA_PALADAR, ETAPA_SELECAO, ETAPA_RESULTADO } from "./constantes.js";
 
 const TITULOS_DAS_ETAPAS = {
@@ -118,6 +118,7 @@ if (degustacao) {
     voltar.addEventListener("click", () => {
         if (etapa > ETAPA_PALADAR) mostrarEtapa(etapa - 1);
     });
+    iniciarFicha(() => ({ cervejas: escolhidas, prato }));
     continuar.disabled = !respostasCompletas();
     mostrarEtapa(ETAPA_PALADAR, false);
 }
