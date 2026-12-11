@@ -1,4 +1,5 @@
 import { obterRegistro, salvarRegistros } from "./resultado.js";
+import { elemento, imagem } from "../utils/dom.js";
 
 const ficha = document.querySelector(".ficha");
 let selecao = [];
@@ -13,20 +14,6 @@ export function atualizarFicha(cervejas, prato) {
     ficha.querySelector(".ficha__sugestao").textContent = prato ? "Sugestão: " + prato.cerveja + "." : "";
     ficha.querySelector(".ficha__harmonizacao img").hidden = !prato;
     ficha.querySelector(".ficha__status").textContent = "";
-}
-
-function elemento(tag, classe, texto) {
-    const no = document.createElement(tag);
-    if (classe) no.className = classe;
-    if (texto) no.textContent = texto;
-    return no;
-}
-
-function imagem(caminho, classe, descricao = "") {
-    const img = elemento("img", classe);
-    img.src = caminho;
-    img.alt = descricao;
-    return img;
 }
 
 function criarImpressao() {

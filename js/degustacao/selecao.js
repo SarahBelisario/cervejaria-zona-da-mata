@@ -1,4 +1,5 @@
 import { obterCerveja } from "../dados/cervejas.js";
+import { elemento, imagem } from "../utils/dom.js";
 
 const selecao = document.querySelector(".selecao");
 const resumo = document.querySelector(".resumo");
@@ -18,42 +19,33 @@ if (selecao && resumo) {
     const vazioPrato = resumo.querySelector(".resumo__vazio--prato");
     const avancar = resumo.querySelector(".resumo__botao");
 
+    function criarBotaoRemover(cerveja) {
+        const remover = elemento("button", "resumo__remover", "×");
+        remover.type = "button";
+        remover.dataset.cerveja = cerveja.chave;
+        remover.setAttribute("aria-label", `Remover ${cerveja.nome}`);
+        return remover;
+    }
+
     function criarItem(chave) {
         const cerveja = obterCerveja(chave);
+        const item = elemento("li", "resumo__item");
 
-        const item = document.createElement("li");
-        item.className = "resumo__item";
-
-        const imagem = document.createElement("img");
-        imagem.src = cerveja.imagens.garrafa;
-        imagem.alt = "";
-
-        const nome = document.createElement("span");
-        nome.className = "resumo__item-nome";
-        nome.textContent = cerveja.nome;
-
-        const remover = document.createElement("button");
-        remover.className = "resumo__remover";
-        remover.type = "button";
-        remover.dataset.cerveja = chave;
-        remover.setAttribute("aria-label", `Remover ${cerveja.nome}`);
-        remover.textContent = "×";
-
-        item.append(imagem, nome, remover);
+        item.append(
+            imagem(cerveja.imagens.garrafa),
+            elemento("span", "resumo__item-nome", cerveja.nome),
+            criarBotaoRemover(cerveja),
+        );
         return item;
     }
 
     function criarPasso(chave, posicao) {
-        const passo = document.createElement("li");
+        const passo = elemento("li");
 
-        const marcador = document.createElement("span");
-        marcador.className = "resumo__marcador";
-        marcador.textContent = String(posicao);
-
-        const nome = document.createElement("span");
-        nome.textContent = obterCerveja(chave).nome;
-
-        passo.append(marcador, nome);
+        passo.append(
+            elemento("span", "resumo__marcador", String(posicao)),
+            elemento("span", "", obterCerveja(chave).nome),
+        );
         return passo;
     }
 

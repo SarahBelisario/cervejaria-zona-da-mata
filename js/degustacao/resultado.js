@@ -1,4 +1,5 @@
 import { CERVEJAS } from "../dados/cervejas.js";
+import { elemento } from "../utils/dom.js";
 
 const CHAVE_ARMAZENAMENTO = "zona-da-mata:avaliacoes:v1";
 
@@ -79,17 +80,15 @@ export function criarResultado(cerveja, indice) {
     const opcoes = document.createDocumentFragment();
 
     for (let nota = 1; nota <= 5; nota += 1) {
-        const opcao = document.createElement("label");
-        const campo = document.createElement("input");
-        const icone = document.createElement("span");
+        const opcao = elemento("label", "avaliacao__opcao");
+        const campo = elemento("input");
+        const icone = elemento("span", "icone avaliacao__icone");
 
-        opcao.className = "avaliacao__opcao";
         campo.type = "radio";
         campo.name = `avaliacao-${cerveja.chave}`;
         campo.value = String(nota);
         campo.checked = registro.nota === nota;
         campo.setAttribute("aria-label", `${nota} ${nota === 1 ? "estrela" : "estrelas"}`);
-        icone.className = "icone avaliacao__icone";
         icone.setAttribute("aria-hidden", "true");
 
         campo.addEventListener("change", () => {
